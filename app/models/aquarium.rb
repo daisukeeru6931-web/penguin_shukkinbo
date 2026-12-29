@@ -1,4 +1,8 @@
 class Aquarium < ApplicationRecord
+  has_many :exhibits, dependent: :destroy
+  has_many :species, through: :exhibits
+
   validates :name, presence: true, length: { maximum: 30 }
   validates :prefecture, :address, :latitude, :longitude, presence: true
+  validates :species, presence: true
 end

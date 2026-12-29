@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_29_012520) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_29_015548) do
   create_table "aquariums", force: :cascade do |t|
     t.string "name", null: false
     t.string "prefecture", null: false
@@ -21,10 +21,23 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_29_012520) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "exhibits", force: :cascade do |t|
+    t.integer "species_id", null: false
+    t.integer "aquarium_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["aquarium_id"], name: "index_exhibits_on_aquarium_id"
+    t.index ["species_id", "aquarium_id"], name: "index_exhibits_on_species_id_and_aquarium_id", unique: true
+    t.index ["species_id"], name: "index_exhibits_on_species_id"
+  end
+
   create_table "species", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_species_on_name", unique: true
   end
+
+  add_foreign_key "exhibits", "aquariums"
+  add_foreign_key "exhibits", "species"
 end
