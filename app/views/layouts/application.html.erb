@@ -14,7 +14,7 @@
   <body>
     <%= render "layouts/header" %>
 
-    <main class="container py-4">
+    <main class="<%= content_for(:main_class) || "container py-4" %>">
       <%= yield %>
     </main>
 

@@ -1,0 +1,68 @@
+/* トップ：ペンギンの絵 */
+.hero {
+  background: linear-gradient(#eaf5fc 80%, #fff 80%);
+}
+
+.hero-inner {
+  position: relative;
+  padding-top: 40px;
+  padding-bottom: 24px;
+}
+
+.hero-penguins {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.hero-penguin {
+  height: 200px;
+}
+
+.hero-penguin-child {
+  height: 110px;
+  margin: 0 -12px;
+}
+
+.hero-buttons {
+  position: absolute;
+  right: 15px;
+  bottom: 24px;
+  width: 170px;
+}
+
+/* トップ：地図、今までの投稿、このサイトについて */
+.top-section {
+  padding: 32px 0;
+  border-top: 1px solid #333;
+}
+
+.top-title {
+  margin-bottom: 20px;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.top-map {
+  width: 100%;
+  border: 1px solid #8a949e;
+}
+
+/* スマホの幅 */
+@media (max-width: 767px) {
+  .hero-penguin {
+    height: 130px;
+  }
+
+  .hero-penguin-child {
+    height: 75px;
+  }
+
+  .hero-buttons {
+    position: static;
+    width: 100%;
+    max-width: 300px;
+    margin: 24px auto 0;
+  }
+}

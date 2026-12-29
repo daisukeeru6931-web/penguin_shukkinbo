@@ -1,4 +1,38 @@
-<h1>Public::Homes#top</h1>
-<p>Find me in app/views/public/homes/top.html.erb</p>
-<%= image_tag "penguin.svg", alt: "ペンギン", width: 200 %>
+<% content_for :main_class, "top-page" %>
 
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-penguins">
+      <%= image_tag "penguin.svg", alt: "", class: "hero-penguin" %>
+      <%= image_tag "penguin.svg", alt: "ペンギンの家族", class: "hero-penguin-child" %>
+      <%= image_tag "penguin.svg", alt: "", class: "hero-penguin site-penguin-right" %>
+    </div>
+    <div class="hero-buttons">
+      <%= link_to "新規登録", "#", class: "btn btn-light border-dark btn-block" %>
+      <%= link_to "ゲストログイン", "#", class: "btn btn-dark btn-block" %>
+    </div>
+  </div>
+</section>
+
+<section class="top-section">
+  <div class="container">
+    <h2 class="top-title">地図</h2>
+    <%= link_to "#" do %>
+      <%= image_tag "japan_map.svg", alt: "水族館の場所を示した日本地図", class: "top-map" %>
+    <% end %>
+  </div>
+</section>
+
+<section class="top-section">
+  <div class="container">
+    <h2 class="top-title">今までの投稿</h2>
+    <p class="text-center mb-0">まだ記録がありません</p>
+  </div>
+</section>
+
+<section class="top-section">
+  <div class="container text-center">
+    <h2 class="top-title">このサイトについて</h2>
+    <%= link_to "アバウトを見る", about_path, class: "text-dark" %>
+  </div>
+</section>

@@ -1,11 +1,11 @@
 <header class="site-header">
   <div class="container d-flex justify-content-between align-items-center">
-    <div class="d-flex">
-      <%= link_to "#", class: "header-link mr-3" do %>
+    <div class="col p-0 d-flex">
+      <%= link_to "#", class: "header-link text-nowrap mr-2" do %>
         <span class="menu-icon"><span></span><span></span><span></span></span>
         メニュー
       <% end %>
-      <%= link_to "#", class: "header-link" do %>
+      <%= link_to "#", class: "header-link text-nowrap" do %>
         <%= image_tag "icon_login.svg", alt: "", class: "header-icon" %>
         ログイン
       <% end %>
@@ -20,9 +20,11 @@
       <%= image_tag "penguin.svg", alt: "", class: "site-penguin site-penguin-right" %>
     <% end %>
 
-    <%= link_to about_path, class: "header-link" do %>
-      <span class="about-icon">?</span>
-      アバウト
-    <% end %>
+    <div class="col p-0 d-flex justify-content-end">
+      <%= link_to about_path, class: "header-link text-nowrap" do %>
+        <span class="about-icon">?</span>
+        アバウト
+      <% end %>
+    </div>
   </div>
 </header>
