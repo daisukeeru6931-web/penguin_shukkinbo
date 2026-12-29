@@ -63,3 +63,4 @@ group :test do
 end
 
 gem "json", "< 3"
+gem "rails-i18n", ">= 8.1"

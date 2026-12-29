@@ -16,12 +16,8 @@ module PenguinShukkinbo
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks])
 
-    # Configuration for the application, engines, and railties goes here.
-    #
-    # These settings can be overridden in specific environments using the files
-    # in config/environments, which are processed later.
-    #
-    # config.time_zone = "Central Time (US & Canada)"
-    # config.eager_load_paths << Rails.root.join("extras")
+    # 日付と時刻は日本時間、文は日本語にする
+    config.time_zone = "Tokyo"
+    config.i18n.default_locale = :ja
   end
 end
