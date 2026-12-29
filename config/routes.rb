@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   scope module: :public do
     root to: "homes#top"
     get "about" => "homes#about", as: "about"
+    resources :aquariums, only: [:show]
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

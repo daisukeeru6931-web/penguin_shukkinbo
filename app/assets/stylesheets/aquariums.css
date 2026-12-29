@@ -1,0 +1,57 @@
+/* 写真の枠（写真がないときは、ペンギンの絵を出す） */
+.photo-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eee;
+  border: 1px solid #333;
+}
+
+.photo-penguin {
+  height: 60%;
+}
+
+/* 水族館の詳細 */
+.aquarium-photo {
+  height: 260px;
+}
+
+.aquarium-map {
+  flex: 1;
+  min-height: 180px;
+}
+
+.aquarium-name {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+/* 会えるペンギンのカード */
+.species-card {
+  display: block;
+  height: 100%;
+  border: 1px solid #333;
+  color: #333;
+  text-align: center;
+}
+
+.species-card:hover {
+  color: #333;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.species-photo {
+  height: 110px;
+  border-width: 0 0 1px;
+}
+
+.species-text {
+  display: block;
+  padding: 10px 4px;
+  font-size: 14px;
+}
+
+.species-text strong {
+  display: block;
+}

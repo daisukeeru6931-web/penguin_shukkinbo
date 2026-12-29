@@ -1,0 +1,40 @@
+<% content_for :title, "#{@aquarium.name}｜ペンギン出勤簿" %>
+
+<h1 class="page-title">水族館の詳細</h1>
+
+<div class="row">
+  <div class="col-md-7 mb-3">
+    <div class="photo-box aquarium-photo">
+      <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
+    </div>
+  </div>
+  <div class="col-md-5 mb-3 d-flex flex-column">
+    <div class="photo-box aquarium-map">
+      <p class="mb-0">地図は準備中です</p>
+    </div>
+    <%= link_to "地図で見る", "#", class: "btn btn-light border-dark btn-block mt-2" %>
+  </div>
+</div>
+
+<h2 class="aquarium-name"><%= @aquarium.name %></h2>
+<p class="mb-4"><%= @aquarium.address %></p>
+
+<h2 class="section-title">会えるペンギン <%= @species.size %>種</h2>
+<div class="row mb-3">
+  <% @species.each do |species| %>
+    <div class="col-6 col-md-3 mb-3">
+      <%= link_to "#", class: "species-card" do %>
+        <span class="photo-box species-photo">
+          <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
+        </span>
+        <span class="species-text">
+          <strong><%= species.name %></strong>
+          記録 0件
+        </span>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<h2 class="section-title">この水族館の記録 0件</h2>
+<p>まだ記録がありません</p>
