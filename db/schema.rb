@@ -10,7 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_29_004137) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_29_012520) do
+  create_table "aquariums", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "prefecture", null: false
+    t.string "address", null: false
+    t.decimal "latitude", precision: 10, scale: 7, null: false
+    t.decimal "longitude", precision: 10, scale: 7, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "species", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
