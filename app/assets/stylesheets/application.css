@@ -1,10 +1,139 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* 全体 */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #333;
+}
+
+main {
+  flex: 1;
+}
+
+/* ヘッダー */
+.site-header {
+  padding: 10px 0;
+  background: #eaf5fc;
+  border-bottom: 1px solid #333;
+}
+
+.header-link,
+.footer-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #333;
+  font-size: 12px;
+}
+
+.header-icon,
+.footer-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.menu-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  width: 36px;
+  height: 40px;
+}
+
+.menu-icon span {
+  height: 3px;
+  background: #333;
+}
+
+.about-icon {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #333;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 36px;
+  text-align: center;
+}
+
+.site-title {
+  display: flex;
+  align-items: center;
+  color: #333;
+}
+
+.site-title:hover {
+  color: #333;
+  text-decoration: none;
+}
+
+.site-name {
+  margin: 0 12px;
+  font-size: 32px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.site-name small {
+  display: block;
+  font-size: 14px;
+}
+
+.site-penguin {
+  height: 64px;
+}
+
+.site-penguin-right {
+  transform: scaleX(-1);
+}
+
+/* 下のメニュー */
+.site-footer {
+  padding: 10px 0;
+  background: #eaf5fc;
+  border-top: 1px solid #333;
+}
+
+/* 画面の中身 */
+.page-title {
+  margin-bottom: 32px;
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.page-narrow {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.info-box {
+  margin-bottom: 32px;
+  padding: 24px;
+  border: 1px solid #333;
+  border-radius: 6px;
+}
+
+/* スマホの幅 */
+@media (max-width: 575px) {
+  .site-penguin {
+    display: none;
+  }
+
+  .site-name {
+    margin: 0 4px;
+    font-size: 20px;
+  }
+
+  .site-name small {
+    font-size: 11px;
+  }
+
+  .info-box {
+    padding: 16px;
+  }
+}
