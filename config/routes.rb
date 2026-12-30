@@ -29,6 +29,7 @@ Rails.application.routes.draw do
   scope module: :public do
     root to: "homes#top"
     get "about" => "homes#about", as: "about"
+    resources :contacts, only: [:new, :create]
     resources :aquariums, only: [:show]
     resources :maps, only: [:index, :show]
     resources :posts do

@@ -1,0 +1,29 @@
+<% content_for :title, "お問い合わせ｜ペンギン出勤簿" %>
+
+<h1 class="page-title">お問い合わせ</h1>
+
+<div class="form-narrow">
+  <%= render "public/shared/errors", record: @contact %>
+
+  <%= form_with model: @contact, url: contacts_path do |f| %>
+    <div class="form-group">
+      <%= f.label :name, "名前（必須・20文字まで）" %>
+      <%= f.text_field :name, class: "form-control", placeholder: "佐藤", autocomplete: "name" %>
+      <%= field_error(@contact, :name) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :email, "メールアドレス（必須）" %>
+      <%= f.email_field :email, class: "form-control", placeholder: "sato@example.com", autocomplete: "email" %>
+      <%= field_error(@contact, :email) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :body, "内容（必須・500文字まで）" %>
+      <%= f.text_area :body, class: "form-control", rows: 7, placeholder: "内容を入力" %>
+      <%= field_error(@contact, :body) %>
+    </div>
+    <div class="row mt-4">
+      <div class="col-4"><%= link_to "キャンセル", about_path, class: "btn btn-light border-dark btn-block btn-lg px-0" %></div>
+      <div class="col-8"><%= f.submit "送信する", class: "btn btn-dark btn-block btn-lg" %></div>
+    </div>
+  <% end %>
+</div>
