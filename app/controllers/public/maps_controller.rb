@@ -1,5 +1,19 @@
 class Public::MapsController < ApplicationController
   def index
+    # 選ぶ欄に並べるもの
+    @species = Species.order(:id)
+    @prefectures = Aquarium.order(:id).pluck(:prefecture).uniq
+
+    # 選んでいるもの
+    @selected_species = Species.find_by(id: params[:species_id])
+    @selected_prefecture = params[:prefecture].presence
+
+    # 左の一覧：選んだものに合う水族館
     @aquariums = Aquarium.includes(:species).order(:id)
+    @aquariums = @aquariums.where(prefecture: @selected_prefecture) if @selected_prefecture
+    @aquariums = @aquariums.where(id: @selected_species.aquarium_ids) if @selected_species
+
+    # 地図のピン：種類を選んだときは、合わない水族館も灰色で出すため、全部を取り出す
+    @pins = @selected_species ? Aquarium.order(:id) : @aquariums
   end
 end

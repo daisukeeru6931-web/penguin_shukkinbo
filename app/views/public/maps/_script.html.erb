@@ -1,0 +1,108 @@
+<script>
+  // 地図を作り、ピンを立てる
+  window.initMap = function () {
+    const mapBox = document.getElementById("map");
+    const locationButton = document.getElementById("current-location");
+    if (!mapBox) return;
+
+    const map = new google.maps.Map(mapBox, {
+      center: { lat: 36.5, lng: 137.0 },
+      zoom: 5,
+      mapId: "DEMO_MAP_ID",
+      streetViewControl: false,
+      fullscreenControl: false,
+      cameraControl: false,
+      zoomControl: true
+    });
+
+    // 近づいたときだけ、ピンの下に名前を出す
+    map.addListener("zoom_changed", function () {
+      mapBox.classList.toggle("show-names", map.getZoom() >= 8);
+    });
+
+    // 水族館を1館ずつ取り出して、ピンを立てる
+    const pins = JSON.parse(mapBox.dataset.pins);
+    pins.forEach(function (aquarium) {
+      const marker = new google.maps.marker.AdvancedMarkerElement({
+        map: map,
+        position: { lat: aquarium.lat, lng: aquarium.lng },
+        title: aquarium.name,
+        content: createPin(aquarium),
+        zIndex: aquarium.color === "red" ? 1 : 0
+      });
+      marker.addListener("click", function () {
+        window.location.href = aquarium.url;
+      });
+    });
+
+    // 赤いピンが5本までなら、離れて見ても名前を出す
+    const redPins = pins.filter(function (aquarium) { return aquarium.color === "red"; });
+    mapBox.classList.toggle("show-red-names", redPins.length <= 5);
+
+    // 赤いピン（なければ全部のピン）が入る大きさにする
+    const targets = redPins.length > 0 ? redPins : pins;
+    if (targets.length === 1) {
+      map.setCenter({ lat: targets[0].lat, lng: targets[0].lng });
+      map.setZoom(9);
+    } else {
+      const bounds = new google.maps.LatLngBounds();
+      targets.forEach(function (aquarium) {
+        bounds.extend({ lat: aquarium.lat, lng: aquarium.lng });
+      });
+      map.fitBounds(bounds);
+    }
+
+    // 「現在地」を押したら、青い丸を出して、そこへ動く
+    map.controls[google.maps.ControlPosition.RIGHT_BOTTOM].push(locationButton);
+    let currentMarker = null;
+    locationButton.onclick = function () {
+      navigator.geolocation.getCurrentPosition(function (result) {
+        const position = { lat: result.coords.latitude, lng: result.coords.longitude };
+        if (currentMarker) currentMarker.map = null;
+        const dot = document.createElement("div");
+        dot.className = "current-dot";
+        currentMarker = new google.maps.marker.AdvancedMarkerElement({
+          map: map, position: position, title: "現在地", content: dot
+        });
+        map.setCenter(position);
+        map.setZoom(9);
+      }, function () {
+        alert("現在地を取得できませんでした");
+      });
+    };
+  };
+
+  // ピンの形（上がピン、下が水族館の名前）
+  window.createPin = function (aquarium) {
+    const pin = document.createElement("div");
+    pin.className = "map-pin map-pin-" + aquarium.color;
+    const mark = document.createElement("span");
+    mark.className = "map-pin-mark";
+    const label = document.createElement("span");
+    label.className = "map-pin-label";
+    label.textContent = aquarium.name;
+    pin.append(mark, label);
+    return pin;
+  };
+
+  // 「種類を選ぶ」を押したら開き、「×」を押したら閉じる
+  if (document.getElementById("species-open")) {
+    document.getElementById("species-open").onclick = function () {
+      document.getElementById("species-dialog").showModal();
+    };
+  }
+  document.getElementById("species-close").onclick = function () {
+    document.getElementById("species-dialog").close();
+  };
+
+  // Googleの地図を読み込む（読み込み済みなら、そのまま地図を作る）
+  if (window.google && google.maps && google.maps.Map && google.maps.marker) {
+    window.initMap();
+  } else if (!document.getElementById("google-maps-script")) {
+    const script = document.createElement("script");
+    script.id = "google-maps-script";
+        script.src = "https://maps.googleapis.com/maps/api/js?key=<%= ENV["GOOGLE_MAPS_API_KEY"] %>&libraries=marker&language=ja&region=JP&loading=async&callback=initMap";
+    script.async = true;
+    document.head.append(script);
+  }
+</script>

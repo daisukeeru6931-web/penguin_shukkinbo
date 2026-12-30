@@ -29,17 +29,68 @@
   flex: 1;
 }
 
-/* 左の一覧（この中だけが動く） */
-.map-list {
+/* 左の欄（この中だけが動く） */
+.map-side {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
   width: 340px;
-  padding: 16px;
   overflow-y: auto;
   background: #f4f4f4;
   border-right: 1px solid #333;
+}
+
+.map-filter {
+  padding: 16px 16px 0;
+}
+
+.map-filter-item {
+  margin-bottom: 16px;
+}
+
+.map-filter-title {
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.map-select {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #333;
+  font-size: 16px;
+  text-align: left;
+}
+
+.map-selected {
+  display: block;
+  padding: 9px 12px;
+  background: #fdecea;
+  border: 1px solid #d93025;
+  border-radius: 22px;
+  color: #333;
+  font-weight: bold;
+  text-align: center;
+}
+
+.map-selected:hover {
+  color: #333;
+  text-decoration: none;
+}
+
+.map-results {
+  padding: 0 16px 16px;
+}
+
+.map-species-photo {
+  height: 160px;
+  margin-bottom: 16px;
 }
 
 .map-card {
@@ -99,6 +150,14 @@
   border-radius: 50%;
 }
 
+.map-pin-red .map-pin-mark {
+  background: #d93025;
+}
+
+.map-pin-gray .map-pin-mark {
+  background: #aaa;
+}
+
 .map-pin-label {
   display: none;
   position: absolute;
@@ -114,8 +173,9 @@
   transform: translateX(-50%);
 }
 
-/* 地図に近づいたときだけ、名前を出す */
-.show-names .map-pin-label {
+/* 地図に近づいたときと、赤いピンが少ないときに、名前を出す */
+.show-names .map-pin-label,
+.show-red-names .map-pin-red .map-pin-label {
   display: block;
 }
 
@@ -137,21 +197,85 @@
   border-radius: 50%;
 }
 
-/* スマホの幅：地図の下に一覧を出す */
+/* 種類を選ぶ画面 */
+.species-dialog {
+  width: 800px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  padding: 24px;
+  border: 2px solid #333;
+  color: #333;
+}
+
+.species-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.species-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.species-close {
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: #333;
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* スマホの幅：探す欄 → 地図 → 一覧 の順に並べる */
 @media (max-width: 767px) {
   .map-layout {
-    display: block;
+    flex-direction: column;
+  }
+
+  .map-side {
+    display: contents;
+  }
+
+  .map-filter {
+    order: 1;
+    display: flex;
+    padding: 12px 12px 0;
+    border-bottom: 1px solid #333;
+  }
+
+  .map-filter-item {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 12px;
+  }
+
+  .map-filter-item + .map-filter-item {
+    margin-left: 12px;
+  }
+
+  .map-selected {
+    padding: 11px 4px;
+    font-size: 14px;
+    white-space: nowrap;
   }
 
   .map-area {
+    order: 2;
+    flex: none;
     height: 450px;
     margin-left: 0;
   }
 
-  .map-list {
-    position: static;
-    width: 100%;
+  .map-results {
+    order: 3;
+    padding: 16px;
+    background: #f4f4f4;
     border-top: 1px solid #333;
-    border-right: 0;
+  }
+
+  .species-dialog {
+    padding: 16px;
   }
 }
