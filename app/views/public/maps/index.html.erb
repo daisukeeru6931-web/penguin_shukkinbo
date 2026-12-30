@@ -7,7 +7,7 @@
   <div class="map-area">
     <div id="map" data-aquariums="<%= @aquariums.map { |aquarium|
       { name: aquarium.name, lat: aquarium.latitude.to_f, lng: aquarium.longitude.to_f,
-        count: aquarium.species.size, url: aquarium_path(aquarium) }
+        url: aquarium_path(aquarium) }
     }.to_json %>"></div>
     <button type="button" id="current-location" class="map-button">現在地</button>
   </div>
@@ -70,7 +70,7 @@
     // 全部のピンが入る大きさにする
     map.fitBounds(bounds);
 
-    // 近づいたときだけ、ピンの下に名前も出す
+    // 近づいたときだけ、ピンの下に名前を出す
     map.addListener("zoom_changed", function () {
       mapBox.classList.toggle("show-names", map.getZoom() >= 8);
     });
@@ -95,7 +95,7 @@
     };
   };
 
-  // ピンの形（上がピン、下が「名前」と「○種」）
+  // ピンの形（上がピン、下が水族館の名前）
   window.createPin = function (aquarium) {
     const pin = document.createElement("div");
     pin.className = "map-pin";
@@ -103,12 +103,7 @@
     mark.className = "map-pin-mark";
     const label = document.createElement("span");
     label.className = "map-pin-label";
-    const name = document.createElement("span");
-    name.className = "map-pin-name";
-    name.textContent = aquarium.name;
-    const count = document.createElement("strong");
-    count.textContent = aquarium.count + "種";
-    label.append(name, count);
+    label.textContent = aquarium.name;
     pin.append(mark, label);
     return pin;
   };
