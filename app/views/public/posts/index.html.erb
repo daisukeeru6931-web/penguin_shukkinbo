@@ -1,0 +1,16 @@
+<% content_for :title, "会えた記録の一覧｜ペンギン出勤簿" %>
+
+<h1 class="page-title">会えた記録の一覧</h1>
+
+<% if member? %>
+  <p class="text-right"><%= link_to "投稿する", new_post_path, class: "btn btn-dark px-4" %></p>
+<% end %>
+
+<% if @posts.empty? %>
+  <p class="text-center">まだ記録がありません</p>
+<% else %>
+  <div class="row">
+    <%= render partial: "public/posts/post", collection: @posts %>
+  </div>
+  <%= paginate @posts %>
+<% end %>

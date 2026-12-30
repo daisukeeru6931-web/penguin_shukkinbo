@@ -5,7 +5,9 @@ class Public::UsersController < ApplicationController
   # 会員ページ（退会した会員とゲストのページは出さない）
   def show
     @user = User.find(params[:id])
-    redirect_to root_path if @user.guest? || !@user.is_active
+    return redirect_to posts_path if @user.guest? || !@user.is_active
+
+    @posts = @user.posts.includes(:species, :aquarium).with_attached_image.newest.page(params[:page]).per(6)
   end
 
   # 会員情報の編集（自分の情報だけ）

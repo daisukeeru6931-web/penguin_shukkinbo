@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_30_041513) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_30_043127) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -59,6 +59,19 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_30_041513) do
     t.index ["species_id"], name: "index_exhibits_on_species_id"
   end
 
+  create_table "posts", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "species_id", null: false
+    t.integer "aquarium_id", null: false
+    t.date "met_on", null: false
+    t.text "body"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["aquarium_id"], name: "index_posts_on_aquarium_id"
+    t.index ["species_id"], name: "index_posts_on_species_id"
+    t.index ["user_id"], name: "index_posts_on_user_id"
+  end
+
   create_table "species", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
@@ -82,4 +95,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_30_041513) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "exhibits", "aquariums"
   add_foreign_key "exhibits", "species"
+  add_foreign_key "posts", "aquariums"
+  add_foreign_key "posts", "species"
+  add_foreign_key "posts", "users"
 end

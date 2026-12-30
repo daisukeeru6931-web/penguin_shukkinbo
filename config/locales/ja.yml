@@ -5,6 +5,7 @@ ja:
       species: ペンギンの種類
       aquarium: 水族館
       exhibit: 水族館にいる種類
+      post: 会えた記録
     attributes:
       user:
         name: 名前
@@ -26,3 +27,17 @@ ja:
       exhibit:
         species: 種類
         aquarium: 水族館
+      post:
+        user: 会員
+        species: 会えたペンギンの種類
+        aquarium: 水族館
+        met_on: 会えた日
+        body: ひとこと
+        image: 写真
+  views:
+    pagination:
+      first: 最初
+      last: 最後
+      previous: ＜ 前へ
+      next: 次へ ＞
+      truncate: …

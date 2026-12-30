@@ -5,6 +5,7 @@ class User < ApplicationRecord
 
   GUEST_EMAIL = "guest@example.com"
 
+  has_many :posts, dependent: :destroy
   has_one_attached :profile_image
 
   validates :name, presence: true, length: { maximum: 20 }
@@ -29,8 +30,11 @@ class User < ApplicationRecord
     super && is_active
   end
 
-  # 退会する（会員は「退会」の状態で残す）
+  # 退会する（会員は「退会」の状態で残し、記録などは消す）
   def withdraw
-    update!(is_active: false)
+    transaction do
+      posts.destroy_all
+      update!(is_active: false)
+    end
   end
 end

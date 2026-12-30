@@ -1,0 +1,6 @@
+<% content_for :title, "会えた記録の投稿｜ペンギン出勤簿" %>
+
+<h1 class="page-title">会えた記録の投稿</h1>
+
+<%= render "form", post: @post, button: "投稿する",
+      cancel_path: params[:aquarium_id].present? ? aquarium_path(params[:aquarium_id]) : posts_path %>

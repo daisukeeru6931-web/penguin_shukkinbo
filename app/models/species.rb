@@ -1,4 +1,5 @@
 class Species < ApplicationRecord
+  has_many :posts, dependent: :restrict_with_error
   has_many :exhibits, dependent: :restrict_with_error
   has_many :aquariums, through: :exhibits
 

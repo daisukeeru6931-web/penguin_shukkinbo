@@ -4,14 +4,14 @@ class Public::SessionsController < Devise::SessionsController
   # ゲストログイン
   def guest_sign_in
     sign_in(:user, User.guest)
-    redirect_to root_path, notice: "ゲストとしてログインしました"
+    redirect_to posts_path, notice: "ゲストとしてログインしました"
   end
 
   protected
 
   # ログインしたあとに進む画面
   def after_sign_in_path_for(resource)
-    resource.guest? ? root_path : user_path(resource)
+    resource.guest? ? posts_path : user_path(resource)
   end
 
   private

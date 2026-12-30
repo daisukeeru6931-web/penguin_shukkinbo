@@ -1,0 +1,14 @@
+<%# 記録のカード（一覧、会員ページなどで使い回す） %>
+<div class="col-6 col-md-4 mb-4">
+  <div class="post-card">
+    <%= link_to post_path(post), class: "post-card-link" do %>
+      <span class="photo-box post-card-photo"><%= image_or_penguin(post.image) %></span>
+      <span class="post-card-text">
+        <strong><%= post.user.name %>さんの記録</strong>
+        <%= post.species.name %>に会えました<br>
+        <%= post.aquarium.name %><br>
+        <small><%= post.met_on.strftime("%Y/%m/%d") %></small>
+      </span>
+    <% end %>
+  </div>
+</div>

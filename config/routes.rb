@@ -15,6 +15,7 @@ Rails.application.routes.draw do
     get "about" => "homes#about", as: "about"
     resources :aquariums, only: [:show]
     resources :maps, only: [:index, :show]
+    resources :posts
 
     # 会員情報の編集、退会、会員ページ
     get "users/information/edit" => "users#edit", as: "edit_user_information"

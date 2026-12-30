@@ -1,0 +1,199 @@
+/* 記録のカード */
+.post-card {
+  height: 100%;
+  border: 1px solid #333;
+}
+
+.post-card-link {
+  display: block;
+  color: #333;
+}
+
+.post-card-link:hover {
+  color: #333;
+  text-decoration: none;
+}
+
+.post-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.post-card-photo {
+  height: 180px;
+  border-width: 0 0 1px;
+}
+
+.post-card-text {
+  display: block;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.post-card-text strong {
+  display: block;
+  font-size: 16px;
+}
+
+/* 記録の詳細 */
+.page-wide {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.post-photo {
+  height: 380px;
+}
+
+.post-photo .photo-image {
+  object-fit: contain;
+}
+
+.post-user {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.post-user-link {
+  display: flex;
+  align-items: center;
+  color: #333;
+}
+
+.post-user-link:hover {
+  color: #333;
+}
+
+.user-icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  margin-right: 12px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.post-title {
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.post-table {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.post-table th,
+.post-table td {
+  padding: 10px 16px;
+  border: 1px solid #333;
+}
+
+.post-table th {
+  width: 130px;
+  background: #eee;
+  text-align: center;
+}
+
+.post-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 投稿と編集 */
+.form-title {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.map-change {
+  flex-shrink: 0;
+  height: 48px;
+  margin-left: 8px;
+  line-height: 34px;
+}
+
+.species-guide {
+  margin: 0;
+  padding: 32px 16px;
+  border: 1px dashed #333;
+  color: #666;
+  text-align: center;
+}
+
+.species-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.species-choice {
+  position: relative;
+  margin: 0;
+}
+
+.species-choice-card {
+  display: block;
+  padding: 8px 4px;
+  border: 1px solid #333;
+  font-weight: normal;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.species-choice-photo {
+  height: 70px;
+  margin: 0 4px 8px;
+}
+
+.species-choice input:checked + .species-choice-card {
+  outline: 3px solid #d93025;
+  font-weight: bold;
+}
+
+.species-choice input:focus-visible + .species-choice-card {
+  box-shadow: 0 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+.post-form-photo {
+  height: 220px;
+}
+
+/* ページの番号 */
+.pagination {
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.pagination span {
+  padding: 6px 10px;
+}
+
+.pagination a {
+  color: #333;
+}
+
+.pagination .first,
+.pagination .last {
+  display: none;
+}
+
+.pagination .current {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* スマホの幅 */
+@media (max-width: 575px) {
+  .post-card-photo {
+    height: 120px;
+  }
+
+  .post-photo {
+    height: 240px;
+  }
+}

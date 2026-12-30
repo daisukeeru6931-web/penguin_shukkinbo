@@ -1,0 +1,34 @@
+<% content_for :title, "#{@post.species.name}に会えました｜ペンギン出勤簿" %>
+
+<h1 class="page-title">会えた記録の詳細</h1>
+
+<div class="page-wide">
+  <div class="photo-box post-photo mb-3"><%= image_or_penguin(@post.image) %></div>
+
+  <div class="post-user">
+    <%= link_to user_path(@post.user), class: "post-user-link" do %>
+      <span class="photo-box user-icon"><%= image_or_penguin(@post.user.profile_image) %></span>
+      <span>
+        <%= @post.user.name %><br>
+        <small>投稿日 <%= @post.created_at.strftime("%Y/%m/%d") %></small>
+      </span>
+    <% end %>
+    <% if user_signed_in? && current_user == @post.user %>
+      <div class="d-flex">
+        <%= link_to "編集", edit_post_path(@post), class: "btn btn-light border-dark px-4 mr-2" %>
+        <%= button_to "削除", post_path(@post), method: :delete, class: "btn btn-outline-danger px-4",
+              form: { data: { turbo_confirm: "この記録を削除しますか？" } } %>
+      </div>
+    <% end %>
+  </div>
+
+  <h2 class="post-title"><%= @post.species.name %>に会えました</h2>
+  <table class="post-table">
+    <tr><th>種類</th><td><%= link_to @post.species.name, maps_path(species_id: @post.species_id), class: "text-link" %></td></tr>
+    <tr><th>水族館</th><td><%= link_to @post.aquarium.name, aquarium_path(@post.aquarium), class: "text-link" %></td></tr>
+    <tr><th>会えた日</th><td><%= @post.met_on.strftime("%Y/%m/%d") %></td></tr>
+  </table>
+  <p class="post-body"><%= @post.body %></p>
+
+  <p class="text-center mt-5"><%= link_to "会えた記録の一覧へ戻る", posts_path, class: "text-link" %></p>
+</div>
