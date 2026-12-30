@@ -68,7 +68,7 @@
         <% names = aquarium.species.sort_by(&:id).map { |species| species.name.delete_suffix("ペンギン") } %>
         <%= link_to map_path(aquarium), class: "map-card" do %>
           <span class="photo-box map-card-photo">
-            <%= image_or_penguin(aquarium.image) %>
+            <%= image_or_penguin(aquarium.image, 200) %>
           </span>
           <span class="map-card-text">
             <strong><%= aquarium.name %></strong>

@@ -32,7 +32,7 @@
           <label class="species-choice" data-species-id="<%= species.id %>" hidden>
             <%= f.radio_button :species_id, species.id, class: "sr-only" %>
             <span class="species-choice-card">
-              <span class="photo-box species-choice-photo"><%= image_or_penguin(species.image) %></span>
+              <span class="photo-box species-choice-photo"><%= image_or_penguin(species.image, 200) %></span>
               <%= species.name.delete_suffix("ペンギン") %><br>ペンギン
             </span>
           </label>

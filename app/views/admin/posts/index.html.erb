@@ -11,7 +11,7 @@
           <td><%= post.id %></td>
           <td><%= post.user.name %></td>
           <td>
-            <div class="photo-box admin-photo"><%= post.image.attached? ? image_or_penguin(post.image) : "なし" %></div>
+            <div class="photo-box admin-photo"><%= post.image.attached? ? image_or_penguin(post.image, 200) : "なし" %></div>
           </td>
           <td><%= post.species.name %><br><%= post.aquarium.name %></td>
           <td class="admin-text"><%= post.body %></td>

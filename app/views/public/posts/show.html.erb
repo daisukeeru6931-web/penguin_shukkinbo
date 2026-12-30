@@ -7,7 +7,7 @@
 
   <div class="post-user">
     <%= link_to user_path(@post.user), class: "post-user-link" do %>
-      <span class="photo-box user-icon"><%= image_or_penguin(@post.user.profile_image) %></span>
+      <span class="photo-box user-icon"><%= image_or_penguin(@post.user.profile_image, 200) %></span>
       <span>
         <%= @post.user.name %><br>
         <small>投稿日 <%= @post.created_at.strftime("%Y/%m/%d") %></small>

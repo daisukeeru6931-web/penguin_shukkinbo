@@ -5,10 +5,10 @@ module ApplicationHelper
     tag.p(message, class: "field-error") if message
   end
 
-  # 画像を出す（ないときは、ペンギンの絵を出す）
-  def image_or_penguin(image)
+  # 画像を、指定した横幅まで縮めて出す（ないときは、ペンギンの絵を出す）
+  def image_or_penguin(image, width = 640)
     if image.attached? && image.blob.persisted?
-      image_tag image, alt: "", class: "photo-image"
+      image_tag image.variant(resize_to_limit: [width, nil]), alt: "", class: "photo-image"
     else
       image_tag "penguin.svg", alt: "", class: "photo-penguin"
     end

@@ -1,27 +1,36 @@
 <% content_for :main_class, "top-page" %>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
+
+<%
+  # 地図のピンに渡すデータ（全部の水族館）
+  pins = @aquariums.map do |aquarium|
+    { name: aquarium.name, lat: aquarium.latitude.to_f, lng: aquarium.longitude.to_f,
+      url: map_path(aquarium), color: "black" }
+  end
+%>
 
 <section class="hero">
-  <div class="container hero-inner">
-    <div class="hero-penguins">
-      <%= image_tag "penguin.svg", alt: "", class: "hero-penguin" %>
-      <%= image_tag "penguin.svg", alt: "ペンギンの家族", class: "hero-penguin-child" %>
-      <%= image_tag "penguin.svg", alt: "", class: "hero-penguin site-penguin-right" %>
-    </div>
-    <% unless user_signed_in? %>
+  <%= video_tag "penguin_dive.mp4", autoplay: true, muted: true, loop: true, playsinline: true,
+        class: "hero-video", "aria-label": "ペンギンが氷山から海へ飛び込む動画" %>
+  <% unless user_signed_in? %>
+    <div class="container hero-inner">
       <div class="hero-buttons">
         <%= link_to "新規登録", new_user_registration_path, class: "btn btn-light border-dark btn-block mb-2" %>
         <%= button_to "ゲストログイン", guest_sign_in_path, class: "btn btn-dark btn-block" %>
       </div>
-    <% end %>
-  </div>
+    </div>
+  <% end %>
 </section>
 
 <section class="top-section">
   <div class="container">
     <h2 class="top-title">地図</h2>
-    <%= link_to maps_path do %>
-      <%= image_tag "japan_map.svg", alt: "水族館の場所を示した日本地図", class: "top-map" %>
-    <% end %>
+    <div class="top-map">
+      <div id="map" data-pins="<%= pins.to_json %>"></div>
+      <%= link_to "", maps_path, class: "top-map-link", "aria-label": "水族館の地図を見る" %>
+    </div>
   </div>
 </section>
 
@@ -41,3 +50,5 @@
     <%= link_to "アバウトを見る", about_path, class: "text-dark" %>
   </div>
 </section>
+
+<%= render "public/maps/script" %>

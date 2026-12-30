@@ -19,5 +19,8 @@ module PenguinShukkinbo
     # 日付と時刻は日本時間、文は日本語にする
     config.time_zone = "Tokyo"
     config.i18n.default_locale = :ja
+
+    # 写真を縮める道具は、ImageMagickを使う
+    config.active_storage.variant_processor = :mini_magick
   end
 end

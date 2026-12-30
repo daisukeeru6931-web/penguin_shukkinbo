@@ -11,7 +11,7 @@
 <% @group_users.each do |group_user| %>
   <div class="permit">
     <%= link_to user_path(group_user.user), class: "post-user-link permit-user" do %>
-      <span class="photo-box user-icon"><%= image_or_penguin(group_user.user.profile_image) %></span>
+      <span class="photo-box user-icon"><%= image_or_penguin(group_user.user.profile_image, 200) %></span>
       <span>
         <strong><%= group_user.user.name %></strong><br>
         申請日 <%= group_user.created_at.strftime("%Y/%m/%d") %>

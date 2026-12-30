@@ -1,29 +1,18 @@
-/* トップ：ペンギンの絵 */
-.hero {
-  background: linear-gradient(#eaf5fc 80%, #fff 80%);
+/* トップ：ペンギンが飛び込む動画 */
+.hero-video {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  max-height: 56vw;
+  background: #24465c;
+  object-fit: cover;
 }
 
 .hero-inner {
   position: relative;
-  padding-top: 40px;
-  padding-bottom: 24px;
 }
 
-.hero-penguins {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-
-.hero-penguin {
-  height: 200px;
-}
-
-.hero-penguin-child {
-  height: 110px;
-  margin: 0 -12px;
-}
-
+/* 動画の右下に重ねる */
 .hero-buttons {
   position: absolute;
   right: 15px;
@@ -45,24 +34,29 @@
 }
 
 .top-map {
-  width: 100%;
-  border: 1px solid #8a949e;
+  position: relative;
+  display: flex;
+  aspect-ratio: 2 / 1;
+  border: 1px solid #333;
+}
+
+/* 地図の上に重ね、押すと地図の画面へ進む（下の24pxは、Googleの表示のために空ける） */
+.top-map-link {
+  position: absolute;
+  inset: 0 0 24px;
 }
 
 /* スマホの幅 */
 @media (max-width: 767px) {
-  .hero-penguin {
-    height: 130px;
-  }
-
-  .hero-penguin-child {
-    height: 75px;
-  }
-
   .hero-buttons {
     position: static;
     width: 100%;
     max-width: 300px;
-    margin: 24px auto 0;
+    margin: 0 auto;
+    padding: 24px 0;
+  }
+
+  .top-map {
+    aspect-ratio: 1 / 1;
   }
 }

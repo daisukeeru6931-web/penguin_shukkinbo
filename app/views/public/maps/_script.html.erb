@@ -1,4 +1,22 @@
 <script>
+  // ぬる範囲（世界）と、ぬらない範囲（日本）。[経度, 緯度] の順に、線で囲む
+  window.toPath = function (points) {
+    return points.map(function (point) { return { lng: point[0], lat: point[1] }; });
+  };
+  window.worldPath = window.toPath([[60, 75], [60, -20], [179, -20], [179, 75]]);
+  window.japanPath = window.toPath([
+    [122.8, 23.9], [122.8, 24.8], [126.3, 28], [128, 31.8], [128.2, 33.4], [129, 34.85],
+    [129.9, 34.95], [131.2, 36.2], [131.2, 37.6], [133, 38], [137, 39.2], [138.5, 42],
+    [140.3, 45.7], [142.3, 45.7], [145, 45.6], [147, 45.9], [149.2, 45.8], [149.2, 43.2],
+    [143.5, 39], [142.5, 35], [143, 26], [141, 24], [131, 24.5], [127, 23.5]
+  ]);
+
+  // 海の色（Googleの地図は、近づくほど海が明るくなる）
+  window.seaColor = function (zoom) {
+    const level = Math.min(Math.round(zoom), 12);
+    return `rgb(${Math.round(86 + 5.8 * level)}, ${207 + level}, ${228 + level})`;
+  };
+
   // 地図を作り、ピンを立てる
   window.initMap = function () {
     const mapBox = document.getElementById("map");
@@ -13,11 +31,24 @@
       fullscreenControl: false,
       cameraControl: false,
       zoomControl: locationButton !== null,
-      mapTypeControl: locationButton !== null
+      mapTypeControl: false,
+      isFractionalZoomEnabled: true,
+      restriction: { latLngBounds: { north: 47, south: 22, west: 121, east: 151 } }
     });
 
-    // 近づいたときだけ、ピンの下に名前を出す
+    // 日本のまわりを海の色でぬり、日本だけを見せる
+    const sea = new google.maps.Polygon({
+      map: map,
+      paths: [window.worldPath, window.japanPath],
+      fillColor: window.seaColor(5),
+      fillOpacity: 1,
+      strokeWeight: 0,
+      clickable: false
+    });
+
+    // 大きさが変わったら海の色を合わせ、近づいたときだけピンの下に名前を出す
     map.addListener("zoom_changed", function () {
+      sea.setOptions({ fillColor: window.seaColor(map.getZoom()) });
       mapBox.classList.toggle("show-names", map.getZoom() >= 8);
     });
 
@@ -40,9 +71,12 @@
     const redPins = pins.filter(function (aquarium) { return aquarium.color === "red"; });
     mapBox.classList.toggle("show-red-names", redPins.length <= 5);
 
-    // 赤いピン（なければ全部のピン）が入る大きさにする
+    // 何も選んでいないときは日本を枠いっぱいに、選んだときは選んだ水族館が入る大きさにする
     const targets = redPins.length > 0 ? redPins : pins;
-    if (targets.length === 1) {
+    const prefecture = new URLSearchParams(window.location.search).get("prefecture");
+    if (redPins.length === 0 && pins.length > 1 && !prefecture) {
+      map.fitBounds({ north: 45.6, south: 26, west: 127.3, east: 146 }, 10);
+    } else if (targets.length === 1) {
       map.setCenter({ lat: targets[0].lat, lng: targets[0].lng });
       map.setZoom(9);
     } else {
@@ -50,7 +84,7 @@
       targets.forEach(function (aquarium) {
         bounds.extend({ lat: aquarium.lat, lng: aquarium.lng });
       });
-      map.fitBounds(bounds);
+      map.fitBounds(bounds, 60);
     }
 
     // 「現在地」ボタンがない小さい地図は、ここで終わり
@@ -105,7 +139,7 @@
   } else if (!document.getElementById("google-maps-script")) {
     const script = document.createElement("script");
     script.id = "google-maps-script";
-        script.src = "https://maps.googleapis.com/maps/api/js?key=<%= ENV["GOOGLE_MAPS_API_KEY"] %>&libraries=marker&language=ja&region=JP&loading=async&callback=initMap";
+    script.src = "https://maps.googleapis.com/maps/api/js?key=<%= ENV["GOOGLE_MAPS_API_KEY"] %>&libraries=marker&language=ja&region=JP&loading=async&callback=initMap";
     script.async = true;
     document.head.append(script);
   }

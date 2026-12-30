@@ -10,18 +10,20 @@
   border-bottom: 1px solid #333;
 }
 
-/* 画面の高さに合わせて、下のメニューまで伸ばす */
+/* 横は画面いっぱい、高さは下のメニューまで伸ばす */
 .map-layout {
   position: relative;
   display: flex;
   flex: 1;
+  width: 100%;
   min-height: 500px;
+  margin: 0 auto;
 }
 
 .map-area {
   display: flex;
   flex: 1;
-  margin-left: 340px;
+  margin-left: max(340px, 24.5vw);
   background: #e3e8ec;
 }
 
@@ -35,7 +37,7 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: 340px;
+  width: max(340px, 24.5vw);
   overflow-y: auto;
   background: #f4f4f4;
   border-right: 1px solid #333;
@@ -89,7 +91,7 @@
 }
 
 .map-species-photo {
-  height: 160px;
+  height: max(160px, 12vw);
   margin-bottom: 16px;
 }
 
@@ -292,7 +294,7 @@
 }
 
 .map-detail-photo {
-  height: 180px;
+  height: max(180px, 13vw);
   margin-bottom: 12px;
 }
 

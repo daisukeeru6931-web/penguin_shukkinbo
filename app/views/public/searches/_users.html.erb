@@ -4,7 +4,7 @@
 <% end %>
 <% users.each do |user| %>
   <%= link_to user_path(user), class: "search-user" do %>
-    <span class="photo-box user-icon"><%= image_or_penguin(user.profile_image) %></span>
+    <span class="photo-box user-icon"><%= image_or_penguin(user.profile_image, 200) %></span>
     <span class="search-user-text">
       <strong><%= user.name %></strong><br>
       <%= truncate(user.introduction, length: 60) %>

@@ -18,7 +18,7 @@
 <% @groups.each do |group| %>
   <% status = group.status_of(current_user) %>
   <%= link_to group_path(group), class: "search-user" do %>
-    <span class="photo-box group-photo"><%= image_or_penguin(group.image) %></span>
+    <span class="photo-box group-photo"><%= image_or_penguin(group.image, 200) %></span>
     <span class="search-user-text">
       <strong><%= group.name %></strong><br>
       <%= truncate(group.introduction, length: 60) %><br>

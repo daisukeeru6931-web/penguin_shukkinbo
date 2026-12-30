@@ -6,7 +6,7 @@
   <% comments.each do |item| %>
     <div class="comment">
       <%= link_to user_path(item.user), class: "photo-box user-icon", "aria-label": "#{item.user.name}さんのページ" do %>
-        <%= image_or_penguin(item.user.profile_image) %>
+        <%= image_or_penguin(item.user.profile_image, 200) %>
       <% end %>
       <div class="comment-text">
         <%= link_to item.user.name, user_path(item.user), class: "comment-name" %>

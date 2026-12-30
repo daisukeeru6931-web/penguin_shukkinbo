@@ -20,7 +20,7 @@
     <% @species_list.each do |species| %>
       <tr>
         <td><%= species.id %></td>
-        <td><div class="photo-box admin-photo"><%= species.image.attached? ? image_or_penguin(species.image) : "なし" %></div></td>
+        <td><div class="photo-box admin-photo"><%= species.image.attached? ? image_or_penguin(species.image, 200) : "なし" %></div></td>
         <td class="admin-text"><%= species.name %></td>
         <td>
           <div class="d-flex justify-content-center">

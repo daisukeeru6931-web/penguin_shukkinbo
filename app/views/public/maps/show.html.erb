@@ -32,7 +32,7 @@
       <% @species.each do |species| %>
         <%= link_to maps_path(species_id: species.id), class: "map-species-row" do %>
           <span class="photo-box map-species-icon">
-            <%= image_or_penguin(species.image) %>
+            <%= image_or_penguin(species.image, 200) %>
           </span>
           <%= species.name %>
         <% end %>

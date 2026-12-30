@@ -1,7 +1,8 @@
 /* トップの「今までの投稿」：左の投稿、＜、真ん中の投稿、＞、右の投稿 */
 .post-slider {
   display: grid;
-  grid-template-columns: 1fr 90px minmax(0, 520px) 90px 1fr;
+  grid-template-columns: min(520px, (100% - 700px) / 2) 90px 520px 90px min(520px, (100% - 700px) / 2);
+  justify-content: center;
   align-items: center;
 }
 
@@ -19,13 +20,11 @@
 .slide-prev {
   display: block;
   grid-column: 1;
-  border-left: 0;
 }
 
 .slide-next {
   display: block;
   grid-column: 5;
-  border-right: 0;
 }
 
 .slide-photo {

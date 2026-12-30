@@ -36,7 +36,7 @@
   <div class="group-members">
     <% @members.first(6).each do |user| %>
       <%= link_to user_path(user), class: "group-member" do %>
-        <span class="photo-box group-member-image"><%= image_or_penguin(user.profile_image) %></span>
+        <span class="photo-box group-member-image"><%= image_or_penguin(user.profile_image, 200) %></span>
         <%= user.name %>
       <% end %>
     <% end %>
