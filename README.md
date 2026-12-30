@@ -40,13 +40,17 @@
 
 * OS：Linux(Ubuntu 24.04)
 * 言語：HTML,CSS,JavaScript,Ruby,SQL
-* フレームワーク：Ruby on Rails
-* JSライブラリ：jQuery
+* フレームワーク：Ruby on Rails,Bootstrap
+* JSライブラリ：Hotwire（Turbo）
 * IDE：Visual Studio Code（VSCode）
 
 ## 使用素材
 
-本サイトに掲載する水族館とペンギンは、すべて架空のものです。
+本サイトに掲載する水族館と、そこにいるペンギンの情報は、架空のものです。
 
-著作権を考慮し、架空のデータを扱う予定です。
+* ペンギンの種類の写真：Wikimedia Commons（CC0、パブリックドメイン） https://commons.wikimedia.org/
+* トップの動画：Pixabay https://pixabay.com/
+* アイコン：自作
+
+著作権を考慮し、架空のデータを扱っています。
 なお今後、実在するデータを利用する際には、事前に著作権保持者と契約を結んだ上で利用します。
