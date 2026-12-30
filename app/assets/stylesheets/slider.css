@@ -37,10 +37,12 @@
   text-align: center;
 }
 
-/* 左右の投稿は、写真だけを見せる */
-.slide-prev .slide-text,
-.slide-next .slide-text {
-  display: none;
+/* 左右の枠がせまい幅のときだけ、左右の文を出さない */
+@media (max-width: 1099px) {
+  .slide-prev .slide-text,
+  .slide-next .slide-text {
+    display: none;
+  }
 }
 
 .slide-button {

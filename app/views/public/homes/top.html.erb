@@ -24,15 +24,7 @@
   <% end %>
 </section>
 
-<section class="top-section">
-  <div class="container">
-    <h2 class="top-title">地図</h2>
-    <div class="top-map">
-      <div id="map" data-pins="<%= pins.to_json %>"></div>
-      <%= link_to "", maps_path, class: "top-map-link", "aria-label": "水族館の地図を見る" %>
-    </div>
-  </div>
-</section>
+<%= render "map", pins: pins, aquariums: @aquariums, species: @species %>
 
 <section class="top-section">
   <div class="container">
@@ -44,11 +36,6 @@
   <%= render "posts", posts: @posts if @posts.any? %>
 </section>
 
-<section class="top-section">
-  <div class="container text-center">
-    <h2 class="top-title">このサイトについて</h2>
-    <%= link_to "アバウトを見る", about_path, class: "text-dark" %>
-  </div>
-</section>
+<%= render "introduction" %>
 
 <%= render "public/maps/script" %>

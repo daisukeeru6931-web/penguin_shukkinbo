@@ -1,8 +1,8 @@
 <header class="site-header">
   <div class="container d-flex justify-content-between align-items-center">
     <div class="col p-0 d-flex">
-      <button type="button" class="header-link header-button text-nowrap mr-2" onclick="document.getElementById('site-menu').showModal()">
-        <span class="menu-icon"><span></span><span></span><span></span></span>
+      <button type="button" class="header-link header-button text-nowrap mr-2 mr-sm-4" onclick="document.getElementById('site-menu').showModal()">
+        <%= image_tag "icon_menu.svg", alt: "", class: "header-icon" %>
         メニュー
       </button>
       <% if user_signed_in? %>
@@ -29,7 +29,7 @@
 
     <div class="col p-0 d-flex justify-content-end">
       <%= link_to about_path, class: "header-link text-nowrap" do %>
-        <span class="about-icon">?</span>
+        <%= image_tag "icon_about.svg", alt: "", class: "header-icon" %>
         アバウト
       <% end %>
     </div>

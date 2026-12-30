@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><g fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 38L40 5L76 38"/><path d="M15 32V75H65V32"/><path d="M29 75V56Q29 44 40 44Q51 44 51 56V75"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<g fill="none" stroke="#46566B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M15 36V74H65V36L40 14Z" fill="#fff"/>
+<path d="M5 40L40 8L75 40L68 46L40 21L12 46Z" fill="#F4978E"/>
+<g transform="translate(40 55) scale(0.85)">
+<circle r="20" fill="#6F8299"/>
+<path d="M0 -7C4 -17 16 -13 15 -1C16 10 9 17 0 17C-9 17 -16 10 -15 -1C-16 -13 -4 -17 0 -7Z" fill="#fff" stroke="none"/>
+<circle cx="-7" cy="-2" r="2.8" fill="#333" stroke="none"/>
+<circle cx="7" cy="-2" r="2.8" fill="#333" stroke="none"/>
+<ellipse cx="-10" cy="4" rx="3" ry="2" fill="#FFC2CB" stroke="none"/>
+<ellipse cx="10" cy="4" rx="3" ry="2" fill="#FFC2CB" stroke="none"/>
+<path d="M-5 3Q0 0 5 3Q3 8 0 8Q-3 8 -5 3Z" fill="#FFC36B" stroke="#E09A3A" stroke-width="1.5"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+/* トップの動画の上のボタン（新規登録、ゲストログイン）を大きくする */
+.hero-buttons .btn {
+  padding: 14px 16px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* パソコンの幅：横幅も広げる */
+@media (min-width: 768px) {
+  .hero-inner .hero-buttons {
+    width: 260px;
+    bottom: 32px;
+  }
+}

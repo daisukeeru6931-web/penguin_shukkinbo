@@ -1,0 +1,30 @@
+<%# トップの「このサイトについて」：できること3つ（押すと各画面へ進む）と、アバウトへのボタン %>
+<section class="top-section top-about-section">
+  <div class="container text-center">
+    <h2 class="top-title">ペンギン出勤簿で、できること</h2>
+    <p class="top-about-lead">全国の水族館で「会えた！」を記録する、ペンギン好きのためのサイトです</p>
+
+    <div class="top-about-list">
+      <%= link_to maps_path, class: "top-about-card" do %>
+        <%= image_tag "icon_map.svg", alt: "", class: "top-about-icon" %>
+        <h3 class="top-about-name">さがす</h3>
+        <p>地図や種類から、会いたいペンギンがいる水族館を探せます</p>
+        <span class="top-about-go">地図を見る ＞</span>
+      <% end %>
+      <%= link_to (member? ? new_post_path : posts_path), class: "top-about-card" do %>
+        <%= image_tag "penguin.svg", alt: "", class: "top-about-icon" %>
+        <h3 class="top-about-name">のこす</h3>
+        <p>会えたペンギンを、写真とひとことで記録に残せます</p>
+        <span class="top-about-go"><%= member? ? "記録を投稿する" : "みんなの記録を見る" %> ＞</span>
+      <% end %>
+      <%= link_to groups_path, class: "top-about-card" do %>
+        <span class="top-about-icon top-about-heart">♥</span>
+        <h3 class="top-about-name">つながる</h3>
+        <p>いいね、コメント、推しペンギンの会で、ペンギン好きとつながれます</p>
+        <span class="top-about-go">推しペンギンの会を見る ＞</span>
+      <% end %>
+    </div>
+
+    <%= link_to "このサイトについて、くわしく見る", about_path, class: "btn btn-dark btn-lg mt-4" %>
+  </div>
+</section>

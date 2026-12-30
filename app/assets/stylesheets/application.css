@@ -12,8 +12,8 @@ main {
 
 /* ヘッダー */
 .site-header {
-  padding: 10px 0;
-  background: #eaf5fc;
+  padding: 24px 0;
+  background: #fff8d6;
   border-bottom: 1px solid #333;
 }
 
@@ -28,31 +28,8 @@ main {
 
 .header-icon,
 .footer-icon {
-  width: 40px;
-  height: 40px;
-}
-
-.menu-icon {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  width: 36px;
-  height: 40px;
-}
-
-.menu-icon span {
-  height: 3px;
-  background: #333;
-}
-
-.about-icon {
-  width: 40px;
-  height: 40px;
-  border: 2px solid #333;
-  border-radius: 50%;
-  font-size: 22px;
-  line-height: 36px;
-  text-align: center;
+  width: 48px;
+  height: 48px;
 }
 
 .site-title {
@@ -88,8 +65,8 @@ main {
 
 /* 下のメニュー */
 .site-footer {
-  padding: 10px 0;
-  background: #eaf5fc;
+  padding: 24px 0;
+  background: #fff8d6;
   border-top: 1px solid #333;
 }
 

@@ -1,0 +1,19 @@
+/* トップの「できること」のカード：押せる形にする */
+.top-about-list .top-about-card {
+  display: flex;
+  flex-direction: column;
+  color: #333;
+}
+
+.top-about-list .top-about-card:hover {
+  color: #333;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* カードの一番下に、行き先を出す */
+.top-about-go {
+  margin-top: auto;
+  color: #1f4e79;
+  font-weight: bold;
+}

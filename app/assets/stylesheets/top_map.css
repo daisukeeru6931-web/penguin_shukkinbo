@@ -1,0 +1,119 @@
+/* トップの地図：背景を薄い水色にする */
+.top-map-section {
+  background: #eaf5fc;
+}
+
+.top-map-section .top-title {
+  margin-bottom: 8px;
+}
+
+.top-map-lead {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* ピン：少し小さくして、紺色にする（トップだけ） */
+.top-map-section .map-pin-mark {
+  width: 18px;
+  height: 18px;
+  background: #1f4e79;
+}
+
+.top-map-section .map-pin-mark::after {
+  width: 6px;
+  height: 6px;
+  margin: 4px;
+}
+
+/* 種類から探す */
+.top-species {
+  display: flex;
+  flex-direction: column;
+}
+
+.top-species-title {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.top-species-list {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 10px;
+}
+
+.top-species-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #333;
+  font-size: 14px;
+}
+
+.top-species-card:hover {
+  color: #333;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.top-species-photo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 4px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.top-species-photo .photo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.top-species-photo .photo-penguin {
+  height: 100%;
+}
+
+/* パソコンの幅：地図と種類を、横に並べる */
+@media (min-width: 768px) {
+  .top-map-layout {
+    display: flex;
+    gap: 24px;
+  }
+
+  .top-map-left {
+    flex: 2;
+    min-width: 0;
+  }
+
+  .top-species {
+    flex: 1;
+  }
+
+  .top-map-section .top-map {
+    height: 600px;
+    aspect-ratio: auto;
+  }
+}
+
+/* スマホの幅：地図の下に、種類を並べる */
+@media (max-width: 767px) {
+  .top-species {
+    margin-top: 24px;
+  }
+
+  .top-map-section .top-title {
+    font-size: 20px;
+  }
+}

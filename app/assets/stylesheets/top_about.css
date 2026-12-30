@@ -1,0 +1,60 @@
+/* トップの「このサイトについて」：背景を薄い水色にする */
+.top-about-section {
+  background: #eaf5fc;
+}
+
+.top-about-section .top-title {
+  margin-bottom: 8px;
+}
+
+.top-about-lead {
+  margin-bottom: 24px;
+}
+
+/* できること3つのカード */
+.top-about-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.top-about-card {
+  padding: 24px 20px;
+  background: #fff;
+  border: 1px solid #333;
+  border-radius: 6px;
+}
+
+.top-about-icon {
+  display: block;
+  height: 64px;
+  margin: 0 auto 12px;
+}
+
+.top-about-heart {
+  color: #1f4e79;
+  font-size: 56px;
+  line-height: 64px;
+}
+
+.top-about-name {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* スマホの幅：カードを縦に並べる */
+@media (max-width: 767px) {
+  .top-about-section .top-title {
+    font-size: 20px;
+  }
+
+  .top-about-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .top-about-section .btn {
+    font-size: 15px;
+  }
+}

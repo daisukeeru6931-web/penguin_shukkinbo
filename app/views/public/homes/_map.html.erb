@@ -1,0 +1,32 @@
+<%# トップの地図：左に地図、右に「種類から探す」 %>
+<section class="top-section top-map-section">
+  <div class="container">
+    <h2 class="top-title">会いたいペンギンを、地図からさがす</h2>
+    <p class="top-map-lead">全国<%= aquariums.size %>館・<%= species.size %>種類のペンギンに会えます</p>
+
+    <div class="top-map-layout">
+      <div class="top-map-left">
+        <div class="top-map">
+          <div id="map" data-pins="<%= pins.to_json %>"></div>
+          <%= link_to "", maps_path, class: "top-map-link", "aria-label": "水族館の地図を見る" %>
+        </div>
+      </div>
+
+      <div class="top-species">
+        <h3 class="top-species-title">種類から探す</h3>
+        <div class="top-species-list">
+          <% species.each do |kind| %>
+            <%= link_to maps_path(species_id: kind.id), class: "top-species-card" do %>
+              <span class="top-species-photo"><%= image_or_penguin(kind.image) %></span>
+              <%= kind.name.delete_suffix("ペンギン") %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <%= link_to "地図を大きく見る", maps_path, class: "btn btn-dark btn-lg" %>
+    </div>
+  </div>
+</section>
