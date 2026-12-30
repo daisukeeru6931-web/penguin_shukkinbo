@@ -1,0 +1,28 @@
+<% content_for :title, "管理者ログイン" %>
+
+<div class="form-narrow">
+  <%= form_with scope: :admin, url: admin_session_path do |f| %>
+    <div class="form-group">
+      <%= f.label :email, "メールアドレス" %>
+      <%= f.email_field :email, value: params.dig(:admin, :email), class: "form-control", placeholder: "admin@example.com", autocomplete: "email" %>
+    </div>
+    <div class="form-group">
+      <%= f.label :password, "パスワード" %>
+      <div class="password-box">
+        <%= f.password_field :password, class: "form-control", autocomplete: "current-password" %>
+        <button type="button" class="password-toggle" onclick="togglePassword(this)">表示</button>
+      </div>
+    </div>
+    <%= f.submit "ログイン", class: "btn btn-dark btn-block btn-lg mt-4" %>
+  <% end %>
+</div>
+
+<script>
+  // 「表示」を押したら、パスワードを見えるようにする
+  window.togglePassword = function (button) {
+    const input = button.previousElementSibling;
+    const hidden = input.type === "password";
+    input.type = hidden ? "text" : "password";
+    button.textContent = hidden ? "隠す" : "表示";
+  };
+</script>

@@ -48,3 +48,8 @@ aquariums.each do |name, prefecture, address, latitude, longitude, kinds|
     aquarium.species = Species.where(name: kinds.map { |kind| "#{kind}ペンギン" })
   end
 end
+
+# 管理者（メールアドレスとパスワードは、.env に書く）
+Admin.find_or_create_by!(email: ENV.fetch("ADMIN_EMAIL")) do |admin|
+  admin.password = ENV.fetch("ADMIN_PASSWORD")
+end

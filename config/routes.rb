@@ -9,6 +9,20 @@ Rails.application.routes.draw do
     post "users/guest_sign_in" => "public/sessions#guest_sign_in", as: "guest_sign_in"
   end
 
+  # 管理者のログイン、ログアウト
+  devise_for :admins, path: "admin", controllers: { sessions: "admin/sessions" }
+
+  # 管理者側
+  namespace :admin do
+    root to: "users#index"
+    resources :users, only: [:index, :show] do
+      patch :withdraw, on: :member
+    end
+    resources :comments, only: [:index, :destroy]
+    resources :groups, only: [:index, :destroy]
+    resources :posts, only: [:index, :destroy]
+  end
+
   # 会員側
   scope module: :public do
     root to: "homes#top"

@@ -1,0 +1,28 @@
+<% content_for :title, "記録の一覧" %>
+
+<% if @posts.empty? %>
+  <p class="text-center">まだ記録がありません</p>
+<% else %>
+  <div class="table-responsive">
+    <table class="admin-table">
+      <tr><th>ID</th><th>会員</th><th>写真</th><th>種類／水族館</th><th>ひとこと</th><th>日付</th><th></th></tr>
+      <% @posts.each do |post| %>
+        <tr>
+          <td><%= post.id %></td>
+          <td><%= post.user.name %></td>
+          <td>
+            <div class="photo-box admin-photo"><%= post.image.attached? ? image_or_penguin(post.image) : "なし" %></div>
+          </td>
+          <td><%= post.species.name %><br><%= post.aquarium.name %></td>
+          <td class="admin-text"><%= post.body %></td>
+          <td><%= post.met_on.strftime("%Y/%m/%d") %></td>
+          <td>
+            <%= button_to "削除", admin_post_path(post), method: :delete, class: "btn btn-sm btn-outline-danger px-3",
+                  form: { data: { turbo_confirm: "この記録を削除しますか？" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </table>
+  </div>
+<% end %>
+<%= paginate @posts %>

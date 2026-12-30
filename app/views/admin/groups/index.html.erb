@@ -1,0 +1,24 @@
+<% content_for :title, "推しペンギンの会の一覧" %>
+
+<% if @groups.empty? %>
+  <p class="text-center">まだ会がありません</p>
+<% else %>
+  <div class="table-responsive">
+    <table class="admin-table">
+      <tr><th>ID</th><th>会の名前</th><th>作成者</th><th>人数</th><th></th></tr>
+      <% @groups.each do |group| %>
+        <tr>
+          <td><%= group.id %></td>
+          <td class="admin-text"><%= group.name %></td>
+          <td><%= group.user.name %></td>
+          <td><%= group.members_count %>人</td>
+          <td>
+            <%= button_to "削除", admin_group_path(group), method: :delete, class: "btn btn-sm btn-outline-danger px-3",
+                  form: { data: { turbo_confirm: "この会を削除しますか？観察会と予約も消えます。" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </table>
+  </div>
+<% end %>
+<%= paginate @groups %>

@@ -1,0 +1,25 @@
+<% content_for :title, "コメントの一覧" %>
+
+<% if @comments.empty? %>
+  <p class="text-center">まだコメントがありません</p>
+<% else %>
+  <div class="table-responsive">
+    <table class="admin-table">
+      <tr><th>ID</th><th>会員</th><th>コメント</th><th>どの記録か</th><th>日付</th><th></th></tr>
+      <% @comments.each do |comment| %>
+        <tr>
+          <td><%= comment.id %></td>
+          <td><%= comment.user.name %></td>
+          <td class="admin-text"><%= comment.body %></td>
+          <td><%= comment.post.user.name %>さんの記録<br><%= comment.post.species.name %></td>
+          <td><%= comment.created_at.strftime("%Y/%m/%d") %></td>
+          <td>
+            <%= button_to "削除", admin_comment_path(comment), method: :delete, class: "btn btn-sm btn-outline-danger px-3",
+                  form: { data: { turbo_confirm: "このコメントを削除しますか？" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </table>
+  </div>
+<% end %>
+<%= paginate @comments %>
