@@ -55,3 +55,11 @@
 .species-text strong {
   display: block;
 }
+/* 水族館の詳細の、小さい地図（枠いっぱいに広げ、名前は出さない） */
+.aquarium-map #map {
+  align-self: stretch;
+}
+
+.aquarium-map #map .map-pin-label {
+  display: none;
+}

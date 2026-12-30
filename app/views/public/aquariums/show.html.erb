@@ -1,4 +1,13 @@
 <% content_for :title, "#{@aquarium.name}｜ペンギン出勤簿" %>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
+
+<%
+  # 小さい地図のピンに渡すデータ（この水族館の1館だけ）
+  pins = [{ name: @aquarium.name, lat: @aquarium.latitude.to_f, lng: @aquarium.longitude.to_f,
+            url: map_path(@aquarium), color: "red" }]
+%>
 
 <h1 class="page-title">水族館の詳細</h1>
 
@@ -10,7 +19,7 @@
   </div>
   <div class="col-md-5 mb-3 d-flex flex-column">
     <div class="photo-box aquarium-map">
-      <p class="mb-0">地図は準備中です</p>
+      <div id="map" data-pins="<%= pins.to_json %>"></div>
     </div>
     <%= link_to "地図で見る", map_path(@aquarium), class: "btn btn-light border-dark btn-block mt-2" %>
   </div>
@@ -23,7 +32,7 @@
 <div class="row mb-3">
   <% @species.each do |species| %>
     <div class="col-6 col-md-3 mb-3">
-      <%= link_to "#", class: "species-card" do %>
+      <%= link_to maps_path(species_id: species.id), class: "species-card" do %>
         <span class="photo-box species-photo">
           <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
         </span>
@@ -38,3 +47,5 @@
 
 <h2 class="section-title">この水族館の記録 0件</h2>
 <p>まだ記録がありません</p>
+
+<%= render "public/maps/script" %>

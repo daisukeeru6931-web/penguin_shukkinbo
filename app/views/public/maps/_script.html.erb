@@ -12,7 +12,8 @@
       streetViewControl: false,
       fullscreenControl: false,
       cameraControl: false,
-      zoomControl: true
+      zoomControl: locationButton !== null,
+      mapTypeControl: locationButton !== null
     });
 
     // 近づいたときだけ、ピンの下に名前を出す
@@ -51,6 +52,9 @@
       });
       map.fitBounds(bounds);
     }
+
+    // 「現在地」ボタンがない小さい地図は、ここで終わり
+    if (!locationButton) return;
 
     // 「現在地」を押したら、青い丸を出して、そこへ動く
     map.controls[google.maps.ControlPosition.RIGHT_BOTTOM].push(locationButton);
