@@ -1,0 +1,68 @@
+<%# 水族館の登録と編集の入力欄（住所、緯度、経度は、ピンか郵便番号で自動で入る） %>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
+
+<%= render "public/shared/errors", record: aquarium %>
+
+<%= form_with model: aquarium, url: url, class: "aquarium-form" do |f| %>
+  <div class="row">
+    <div class="col-md-7">
+      <div class="form-group">
+        <%= f.label :name, "水族館の名前（必須・30文字まで）" %>
+        <%= f.text_field :name, class: "form-control", placeholder: "水族館の名前を入力" %>
+      </div>
+      <div class="row">
+        <div class="form-group col-4">
+          <label for="postal-code">郵便番号</label>
+          <input type="text" id="postal-code" class="form-control" inputmode="numeric" maxlength="8" placeholder="7けた" autocomplete="off">
+        </div>
+        <div class="form-group col-8">
+          <%= f.label :address, "住所（必須）" %>
+          <%= f.text_field :address, class: "form-control", placeholder: "ピンか郵便番号で入る（町名まで）" %>
+        </div>
+      </div>
+      <p id="address-message" class="field-error mb-3" hidden></p>
+      <div class="row">
+        <div class="form-group col-6">
+          <%= f.label :latitude, "緯度" %>
+          <%= f.text_field :latitude, class: "form-control", placeholder: "自動で入る", readonly: true %>
+        </div>
+        <div class="form-group col-6">
+          <%= f.label :longitude, "経度" %>
+          <%= f.text_field :longitude, class: "form-control", placeholder: "自動で入る", readonly: true %>
+        </div>
+      </div>
+      <div class="form-group">
+        <%= f.label :image, "写真（任意・JPEGかPNG・5MBまで）" %>
+        <% if aquarium.persisted? && aquarium.image.attached? %>
+          <div class="photo-box post-form-photo mb-2"><%= image_or_penguin(aquarium.image) %></div>
+        <% end %>
+        <%= f.file_field :image, class: "form-control-file", accept: "image/jpeg,image/png" %>
+      </div>
+    </div>
+    <div class="col-md-5 form-group">
+      <span class="form-title">地図の位置（押すとピンが立つ。ピンは動かせる）</span>
+      <div class="photo-box admin-map"><div id="map"></div></div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between">
+    <span class="form-title">いるペンギンの種類（必須・1種以上）</span>
+    <%= link_to "＋ 種類を新しく登録する", admin_species_index_path, class: "text-link" %>
+  </div>
+  <div class="species-checks">
+    <%= f.collection_check_boxes :species_ids, Species.order(:id), :id, :name do |b| %>
+      <%= b.label(class: "species-check") { b.check_box(class: "mr-2") + b.text } %>
+    <% end %>
+  </div>
+
+  <div class="d-flex justify-content-center my-4">
+    <% if aquarium.persisted? %>
+      <%= link_to "一覧へ戻る", admin_aquariums_path, class: "btn btn-light border-dark btn-lg mr-3" %>
+    <% end %>
+    <%= f.submit button, class: "btn btn-dark btn-lg px-5" %>
+  </div>
+<% end %>
+
+<%= render "script" %>

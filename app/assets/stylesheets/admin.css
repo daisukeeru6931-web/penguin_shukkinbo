@@ -79,3 +79,31 @@
 .species-form label {
   font-weight: bold;
 }
+
+/* 水族館の登録の欄 */
+.aquarium-form label,
+.aquarium-form .form-title {
+  font-weight: bold;
+}
+
+.admin-map {
+  height: 340px;
+}
+
+.admin-map #map {
+  align-self: stretch;
+}
+
+.species-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 8px;
+}
+
+.aquarium-form .species-check {
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid #333;
+  font-weight: normal;
+  cursor: pointer;
+}

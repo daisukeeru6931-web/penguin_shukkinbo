@@ -1,0 +1,25 @@
+<% content_for :title, "水族館の一覧と登録" %>
+
+<%= render "form", aquarium: @aquarium, url: admin_aquariums_path, button: "登録する" %>
+
+<div class="table-responsive">
+  <table class="admin-table">
+    <tr><th>ID</th><th>水族館の名前</th><th>都道府県</th><th>種類の数</th><th></th></tr>
+    <% @aquariums.each do |aquarium| %>
+      <tr>
+        <td><%= aquarium.id %></td>
+        <td class="admin-text"><%= aquarium.name %></td>
+        <td><%= aquarium.prefecture %></td>
+        <td><%= aquarium.species.size %>種</td>
+        <td>
+          <div class="d-flex justify-content-center">
+            <%= link_to "編集", edit_admin_aquarium_path(aquarium), class: "btn btn-sm btn-light border-dark px-3 mr-2" %>
+            <%= button_to "削除", admin_aquarium_path(aquarium), method: :delete, class: "btn btn-sm btn-outline-danger px-3",
+                  form: { data: { turbo_confirm: "この水族館を削除しますか？" } } %>
+          </div>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+</div>
+<%= paginate @aquariums, params: { action: "index" } %>

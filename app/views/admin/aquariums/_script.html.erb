@@ -1,0 +1,112 @@
+<script>
+  // 地図を作る（緯度と経度が入っていれば、そこにピンを立てる）
+  window.initMap = function () {
+    const mapBox = document.getElementById("map");
+    if (!mapBox) return;
+    const latitude = document.getElementById("aquarium_latitude");
+    const longitude = document.getElementById("aquarium_longitude");
+    const address = document.getElementById("aquarium_address");
+    const postalCode = document.getElementById("postal-code");
+    const message = document.getElementById("address-message");
+
+    const map = new google.maps.Map(mapBox, {
+      center: { lat: 36.5, lng: 137.0 },
+      zoom: 5,
+      mapId: "DEMO_MAP_ID",
+      streetViewControl: false,
+      fullscreenControl: false,
+      cameraControl: false,
+      mapTypeControl: false,
+      zoomControl: true
+    });
+    let marker = null;
+    let requestCount = 0;
+
+    // ピンを立てる（もうあるときは動かす）。緯度と経度の欄にも入れる
+    const placePin = function (position) {
+      if (!marker) {
+        marker = new google.maps.marker.AdvancedMarkerElement({ map: map, gmpDraggable: true });
+        marker.addListener("dragend", function (event) { movePin(event.latLng); });
+      }
+      marker.position = position;
+      latitude.value = Number(position.lat).toFixed(7);
+      longitude.value = Number(position.lng).toFixed(7);
+    };
+
+    // 地図を押したとき、ピンを動かしたとき：その場所の住所を入れる
+    const movePin = async function (latLng) {
+      const position = { lat: latLng.lat(), lng: latLng.lng() };
+      placePin(position);
+      const result = await searchAddress("location/" + position.lat + "," + position.lng);
+      if (result) address.value = result.address;
+    };
+
+    // 郵便番号を入れたとき：住所を入れて、ピンも動かす
+    postalCode.oninput = async function () {
+      const number = postalCode.value.normalize("NFKC").replace(/[^0-9]/g, "");
+      if (number.length !== 7) return;
+      const text = "〒" + number.slice(0, 3) + "-" + number.slice(3) + " 日本";
+      const result = await searchAddress("address/" + encodeURIComponent(text));
+      if (!result) return;
+      address.value = result.address;
+      placePin(result.position);
+      map.setCenter(result.position);
+      map.setZoom(14);
+    };
+
+    // Googleに住所を聞く（Geocoding API v4）。町名までの住所と、緯度、経度を返す
+    const searchAddress = async function (path) {
+      const count = ++requestCount;
+      message.hidden = true;
+      let result = null;
+      try {
+        const response = await fetch("https://geocode.googleapis.com/v4/geocode/" + path +
+          "?languageCode=ja&regionCode=JP&key=<%= ENV["GOOGLE_MAPS_API_KEY"] %>");
+        const json = await response.json();
+        const found = (json.results || [])[0];
+        const text = found ? townAddress(found.addressComponents) : "";
+        if (text) result = { address: text, position: { lat: found.location.latitude, lng: found.location.longitude } };
+      } catch (error) {
+        console.error(error);
+      }
+      // 続けて動かしたときは、最後の1回だけを使う
+      if (count !== requestCount) return null;
+      if (!result) {
+        address.value = "";
+        message.textContent = "住所が見つかりませんでした。日本の陸の上を選ぶか、郵便番号を確かめてください";
+        message.hidden = false;
+      }
+      return result;
+    };
+
+    // 住所の部品から、都道府県、郡、市区町村、区、町名だけをつなげる（番地は入れない）
+    const townAddress = function (components) {
+      const find = function (type) {
+        const part = components.find(function (component) { return (component.types || []).includes(type); });
+        return part ? part.longText : "";
+      };
+      if (find("country") !== "日本" || !find("administrative_area_level_1")) return "";
+      return ["administrative_area_level_1", "administrative_area_level_2", "locality",
+        "sublocality_level_1", "sublocality_level_2"].map(find).join("");
+    };
+
+    map.addListener("click", function (event) { movePin(event.latLng); });
+    if (latitude.value && longitude.value) {
+      const position = { lat: Number(latitude.value), lng: Number(longitude.value) };
+      placePin(position);
+      map.setCenter(position);
+      map.setZoom(11);
+    }
+  };
+
+  // Googleの地図を読み込む（読み込み済みなら、そのまま地図を作る）
+  if (window.google && google.maps && google.maps.Map && google.maps.marker) {
+    window.initMap();
+  } else if (!document.getElementById("google-maps-script")) {
+    const script = document.createElement("script");
+    script.id = "google-maps-script";
+    script.src = "https://maps.googleapis.com/maps/api/js?key=<%= ENV["GOOGLE_MAPS_API_KEY"] %>&libraries=marker&language=ja&region=JP&loading=async&callback=initMap";
+    script.async = true;
+    document.head.append(script);
+  }
+</script>

@@ -22,6 +22,7 @@ Rails.application.routes.draw do
     resources :groups, only: [:index, :destroy]
     resources :posts, only: [:index, :destroy]
     resources :species, only: [:index, :create, :edit, :update, :destroy]
+    resources :aquariums, only: [:index, :create, :edit, :update, :destroy]
   end
 
   # 会員側
