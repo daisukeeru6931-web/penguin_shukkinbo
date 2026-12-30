@@ -1,0 +1,32 @@
+<% content_for :title, "推しペンギンの会の一覧｜ペンギン出勤簿" %>
+
+<h1 class="page-title">推しペンギンの会の一覧</h1>
+
+<% if member? %>
+  <p class="text-right"><%= link_to "作成する", new_group_path, class: "btn btn-dark px-4" %></p>
+<% end %>
+
+<%= form_with url: groups_path, method: :get, class: "d-flex mb-4" do |f| %>
+  <%= f.search_field :name, value: @name, class: "search-word ml-0", placeholder: "会の名前で探す", "aria-label": "会の名前" %>
+  <%= f.submit "検索", name: nil, class: "btn btn-dark search-submit" %>
+<% end %>
+
+<% if @groups.empty? %>
+  <p class="text-center"><%= @name.present? ? "見つかりませんでした" : "まだ会がありません" %></p>
+<% end %>
+
+<% @groups.each do |group| %>
+  <% status = group.status_of(current_user) %>
+  <%= link_to group_path(group), class: "search-user" do %>
+    <span class="photo-box group-photo"><%= image_or_penguin(group.image) %></span>
+    <span class="search-user-text">
+      <strong><%= group.name %></strong><br>
+      <%= truncate(group.introduction, length: 60) %><br>
+      メンバー <%= group.members_count %>人
+    </span>
+    <% if status %>
+      <span class="group-status"><%= status == "approved" ? "参加中" : "申請中" %></span>
+    <% end %>
+  <% end %>
+<% end %>
+<%= paginate @groups %>

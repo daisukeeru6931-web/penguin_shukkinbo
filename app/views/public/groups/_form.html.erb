@@ -1,0 +1,34 @@
+<%# 会の作成と編集の入力欄 %>
+<div class="form-narrow">
+  <%= render "public/shared/errors", record: group %>
+
+  <%= form_with model: group, url: group.persisted? ? group_path(group) : groups_path do |f| %>
+    <div class="form-group">
+      <%= f.label :image, "会の画像（任意・JPEGかPNG・5MBまで）" %>
+      <% if group.persisted? && group.image.attached? %>
+        <div class="photo-box post-form-photo mb-2"><%= image_or_penguin(group.image) %></div>
+      <% end %>
+      <%= f.file_field :image, class: "form-control-file", accept: "image/jpeg,image/png" %>
+      <%= field_error(group, :image) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :name, "会の名前（必須・30文字まで）" %>
+      <%= f.text_field :name, class: "form-control", placeholder: "例：ペンタくんの会" %>
+      <%= field_error(group, :name) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :introduction, "説明（任意・500文字まで）" %>
+      <%= f.text_area :introduction, class: "form-control", rows: 4, placeholder: "説明を入力" %>
+      <%= field_error(group, :introduction) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :rule, "参加のルール（任意・500文字まで）" %>
+      <%= f.text_area :rule, class: "form-control", rows: 3, placeholder: "ルールを入力" %>
+      <%= field_error(group, :rule) %>
+    </div>
+    <div class="row mt-4">
+      <div class="col-4"><%= link_to "キャンセル", cancel_path, class: "btn btn-light border-dark btn-block btn-lg px-0" %></div>
+      <div class="col-8"><%= f.submit button, class: "btn btn-dark btn-block btn-lg" %></div>
+    </div>
+  <% end %>
+</div>

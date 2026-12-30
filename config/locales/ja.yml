@@ -8,6 +8,8 @@ ja:
       post: 会えた記録
       comment: コメント
       favorite: いいね
+      group: 推しペンギンの会
+      group_user: 会への参加
     attributes:
       user:
         name: 名前
@@ -38,6 +40,13 @@ ja:
         image: 写真
       comment:
         body: コメント
+      group:
+        name: 会の名前
+        introduction: 説明
+        rule: 参加のルール
+        image: 会の画像
+      group_user:
+        status: 参加ステータス
   views:
     pagination:
       first: 最初

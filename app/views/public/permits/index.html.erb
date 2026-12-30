@@ -1,0 +1,28 @@
+<% content_for :title, "参加申請の一覧｜ペンギン出勤簿" %>
+
+<h1 class="page-title">参加申請の一覧</h1>
+
+<h2 class="section-title mb-4"><%= @group.name %></h2>
+
+<% if @group_users.empty? %>
+  <p>届いている申請はありません</p>
+<% end %>
+
+<% @group_users.each do |group_user| %>
+  <div class="permit">
+    <%= link_to user_path(group_user.user), class: "post-user-link permit-user" do %>
+      <span class="photo-box user-icon"><%= image_or_penguin(group_user.user.profile_image) %></span>
+      <span>
+        <strong><%= group_user.user.name %></strong><br>
+        申請日 <%= group_user.created_at.strftime("%Y/%m/%d") %>
+      </span>
+    <% end %>
+    <div class="d-flex">
+      <%= button_to "承認する", group_permit_path(@group, group_user), method: :patch, class: "btn btn-dark px-4 mr-2" %>
+      <%= button_to "拒否する", group_permit_path(@group, group_user), method: :delete, class: "btn btn-outline-danger px-4" %>
+    </div>
+  </div>
+<% end %>
+<%= paginate @group_users %>
+
+<p class="text-center mt-5"><%= link_to "会の詳細へ戻る", group_path(@group), class: "text-link" %></p>

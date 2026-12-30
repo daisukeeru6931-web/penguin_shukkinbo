@@ -1,0 +1,93 @@
+/* 推しペンギンの会 */
+.group-photo {
+  flex-shrink: 0;
+  width: 140px;
+  height: 105px;
+  margin-right: 24px;
+}
+
+.group-status {
+  padding: 8px 24px;
+  background: #eee;
+  border: 1px solid #333;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.group-image {
+  height: 280px;
+}
+
+.group-heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* メンバー */
+.group-members {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.group-member {
+  width: 96px;
+  color: #333;
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.group-member:hover {
+  color: #333;
+}
+
+.group-member-image {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.group-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* 参加申請 */
+.permit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid #333;
+}
+
+.permit-user {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* スマホの幅 */
+@media (max-width: 575px) {
+  .group-photo {
+    width: 84px;
+    height: 72px;
+    margin-right: 12px;
+  }
+
+  .group-status {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .group-image {
+    height: 200px;
+  }
+}

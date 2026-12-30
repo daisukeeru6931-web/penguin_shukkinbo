@@ -8,6 +8,8 @@ class User < ApplicationRecord
   has_many :posts, dependent: :destroy
   has_many :comments, dependent: :destroy
   has_many :favorites, dependent: :destroy
+  has_many :groups, dependent: :destroy
+  has_many :group_users, dependent: :destroy
   has_one_attached :profile_image
 
   validates :name, presence: true, length: { maximum: 20 }
@@ -43,6 +45,8 @@ class User < ApplicationRecord
       posts.destroy_all
       comments.destroy_all
       favorites.destroy_all
+      groups.destroy_all
+      group_users.destroy_all
       update!(is_active: false)
     end
   end
