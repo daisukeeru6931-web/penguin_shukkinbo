@@ -14,6 +14,13 @@
   <body>
     <%= render "layouts/header" %>
 
+    <% if notice %>
+      <p class="flash flash-notice"><%= notice %></p>
+    <% end %>
+    <% if alert %>
+      <p class="flash flash-alert"><%= alert %></p>
+    <% end %>
+
     <main class="<%= content_for(:main_class) || "container py-4" %>">
       <%= yield %>
     </main>

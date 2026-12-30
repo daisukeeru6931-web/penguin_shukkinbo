@@ -5,9 +5,16 @@
         <span class="menu-icon"><span></span><span></span><span></span></span>
         メニュー
       <% end %>
-      <%= link_to "#", class: "header-link text-nowrap" do %>
-        <%= image_tag "icon_login.svg", alt: "", class: "header-icon" %>
-        ログイン
+      <% if user_signed_in? %>
+        <%= button_to destroy_user_session_path, method: :delete, class: "header-link header-button text-nowrap" do %>
+          <%= image_tag "icon_login.svg", alt: "", class: "header-icon" %>
+          ログアウト
+        <% end %>
+      <% else %>
+        <%= link_to new_user_session_path, class: "header-link text-nowrap" do %>
+          <%= image_tag "icon_login.svg", alt: "", class: "header-icon" %>
+          ログイン
+        <% end %>
       <% end %>
     </div>
 

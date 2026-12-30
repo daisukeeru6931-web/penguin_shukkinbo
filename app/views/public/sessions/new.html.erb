@@ -1,0 +1,42 @@
+<% content_for :title, "ログイン｜ペンギン出勤簿" %>
+
+<h1 class="page-title">ログイン</h1>
+
+<div class="form-narrow">
+  <%= form_with scope: :user, url: user_session_path do |f| %>
+    <div class="form-group">
+      <%= f.label :email, "メールアドレス" %>
+      <%= f.email_field :email, value: params.dig(:user, :email), class: "form-control", placeholder: "sato@example.com", autocomplete: "email" %>
+    </div>
+    <div class="form-group">
+      <%= f.label :password, "パスワード" %>
+      <div class="password-box">
+        <%= f.password_field :password, class: "form-control", autocomplete: "current-password" %>
+        <button type="button" class="password-toggle" onclick="togglePassword(this)">表示</button>
+      </div>
+    </div>
+    <div class="form-check">
+      <%= f.check_box :remember_me, class: "form-check-input" %>
+      <%= f.label :remember_me, "ログイン状態を保存する", class: "form-check-label" %>
+    </div>
+    <%= f.submit "ログイン", class: "btn btn-dark btn-block btn-lg mt-4" %>
+  <% end %>
+
+  <p class="form-or">または</p>
+  <%= button_to "ゲストログイン（登録なしで試す）", guest_sign_in_path, class: "btn btn-light border-dark btn-block btn-lg" %>
+
+  <p class="text-center mt-4">
+    はじめての方はこちら<br>
+    <%= link_to "新規登録", new_user_registration_path, class: "text-link" %>
+  </p>
+</div>
+
+<script>
+  // 「表示」を押したら、パスワードを見えるようにする
+  window.togglePassword = function (button) {
+    const input = button.previousElementSibling;
+    const hidden = input.type === "password";
+    input.type = hidden ? "text" : "password";
+    button.textContent = hidden ? "隠す" : "表示";
+  };
+</script>

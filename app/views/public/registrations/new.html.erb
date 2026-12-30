@@ -1,0 +1,33 @@
+<% content_for :title, "新規登録｜ペンギン出勤簿" %>
+
+<h1 class="page-title">新規登録</h1>
+
+<div class="form-narrow">
+  <%= render "public/shared/errors", record: resource %>
+
+  <%= form_with model: resource, url: user_registration_path do |f| %>
+    <div class="form-group">
+      <%= f.label :name, "名前（必須・20文字まで）" %>
+      <%= f.text_field :name, class: "form-control", placeholder: "佐藤", autocomplete: "nickname" %>
+      <%= field_error(resource, :name) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :email, "メールアドレス（必須）" %>
+      <%= f.email_field :email, class: "form-control", placeholder: "sato@example.com", autocomplete: "email" %>
+      <%= field_error(resource, :email) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :password, "パスワード（必須・6文字以上）" %>
+      <%= f.password_field :password, class: "form-control", autocomplete: "new-password" %>
+      <%= field_error(resource, :password) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :password_confirmation, "パスワード（必須・確認用）" %>
+      <%= f.password_field :password_confirmation, class: "form-control", autocomplete: "new-password" %>
+      <%= field_error(resource, :password_confirmation) %>
+    </div>
+    <%= f.submit "登録する", class: "btn btn-dark btn-block btn-lg mt-4" %>
+  <% end %>
+
+  <p class="text-center mt-3"><%= link_to "登録済みの方はログイン", new_user_session_path, class: "text-link" %></p>
+</div>

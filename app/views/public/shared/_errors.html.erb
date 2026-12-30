@@ -1,0 +1,10 @@
+<% if record.errors.any? %>
+  <div class="form-errors">
+    <%= record.errors.count %>件のエラーがあります
+    <ul>
+      <% record.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

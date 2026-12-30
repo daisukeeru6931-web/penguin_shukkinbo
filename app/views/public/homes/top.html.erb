@@ -7,10 +7,12 @@
       <%= image_tag "penguin.svg", alt: "ペンギンの家族", class: "hero-penguin-child" %>
       <%= image_tag "penguin.svg", alt: "", class: "hero-penguin site-penguin-right" %>
     </div>
-    <div class="hero-buttons">
-      <%= link_to "新規登録", "#", class: "btn btn-light border-dark btn-block" %>
-      <%= link_to "ゲストログイン", "#", class: "btn btn-dark btn-block" %>
-    </div>
+    <% unless user_signed_in? %>
+      <div class="hero-buttons">
+        <%= link_to "新規登録", new_user_registration_path, class: "btn btn-light border-dark btn-block mb-2" %>
+        <%= button_to "ゲストログイン", guest_sign_in_path, class: "btn btn-dark btn-block" %>
+      </div>
+    <% end %>
   </div>
 </section>
 
