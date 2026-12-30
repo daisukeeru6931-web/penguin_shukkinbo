@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  devise_for :users
   # 会員側
   scope module: :public do
     root to: "homes#top"

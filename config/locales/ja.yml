@@ -1,10 +1,18 @@
 ja:
   activerecord:
     models:
+      user: 会員
       species: ペンギンの種類
       aquarium: 水族館
       exhibit: 水族館にいる種類
     attributes:
+      user:
+        name: 名前
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+        introduction: 自己紹介
+        is_active: 会員ステータス
       species:
         name: 種類の名前
       aquarium:
