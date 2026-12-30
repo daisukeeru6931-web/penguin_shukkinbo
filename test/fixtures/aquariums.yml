@@ -1,15 +1,13 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+aichi:
+  name: 愛知県こおりの港水族館
+  prefecture: 愛知県
+  address: 愛知県名古屋市港区港楽
+  latitude: 35.105708
+  longitude: 136.886943
 
-one:
-  name: MyString
-  prefecture: MyString
-  address: MyString
-  latitude: 9.99
-  longitude: 9.99
-
-two:
-  name: MyString
-  prefecture: MyString
-  address: MyString
-  latitude: 9.99
-  longitude: 9.99
+kagawa:
+  name: 香川県ひだまり水族館
+  prefecture: 香川県
+  address: 香川県綾歌郡宇多津町浜二番丁
+  latitude: 34.307522
+  longitude: 133.809049

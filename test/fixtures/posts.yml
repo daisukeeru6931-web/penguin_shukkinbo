@@ -1,15 +1,6 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  user: one
-  species: one
-  aquarium: one
-  met_on: 2026-12-30
-  body: MyText
-
-two:
-  user: two
-  species: two
-  aquarium: two
-  met_on: 2026-12-30
-  body: MyText
+sato_post:
+  user: sato
+  aquarium: aichi
+  species: emperor
+  met_on: 2026-12-01
+  body: プールで泳いでいました

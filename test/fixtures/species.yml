@@ -1,7 +1,8 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+emperor:
+  name: コウテイペンギン
 
-one:
-  name: MyString
+adelie:
+  name: アデリーペンギン
 
-two:
-  name: MyString
+humboldt:
+  name: フンボルトペンギン

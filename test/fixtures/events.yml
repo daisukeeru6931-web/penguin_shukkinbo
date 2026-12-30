@@ -1,17 +1,6 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  group: one
-  aquarium: one
-  name: MyString
-  started_at: 2026-12-30 05:16:31
+first_event:
+  group: penta
+  aquarium: aichi
+  name: 第1回 観察会
+  started_at: <%= 7.days.from_now.to_fs(:db) %>
   capacity: 1
-  introduction: MyText
-
-two:
-  group: two
-  aquarium: two
-  name: MyString
-  started_at: 2026-12-30 05:16:31
-  capacity: 1
-  introduction: MyText

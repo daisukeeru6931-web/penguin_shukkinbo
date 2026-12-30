@@ -1,9 +1,11 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+aichi_emperor:
+  aquarium: aichi
+  species: emperor
 
-one:
-  species: one
-  aquarium: one
+aichi_adelie:
+  aquarium: aichi
+  species: adelie
 
-two:
-  species: two
-  aquarium: two
+kagawa_humboldt:
+  aquarium: kagawa
+  species: humboldt
