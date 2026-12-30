@@ -10,6 +10,7 @@ class User < ApplicationRecord
   has_many :favorites, dependent: :destroy
   has_many :groups, dependent: :destroy
   has_many :group_users, dependent: :destroy
+  has_many :reservations, dependent: :destroy
   has_one_attached :profile_image
 
   validates :name, presence: true, length: { maximum: 20 }
@@ -47,6 +48,7 @@ class User < ApplicationRecord
       favorites.destroy_all
       groups.destroy_all
       group_users.destroy_all
+      reservations.destroy_all
       update!(is_active: false)
     end
   end

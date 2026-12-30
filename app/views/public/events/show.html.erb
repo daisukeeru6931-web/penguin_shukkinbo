@@ -1,0 +1,57 @@
+<% content_for :title, "#{@event.name}｜ペンギン出勤簿" %>
+
+<h1 class="page-title">観察会の詳細</h1>
+
+<div class="page-wide">
+  <p class="mb-1"><%= @group.name %></p>
+  <h2 class="aquarium-name mb-4"><%= @event.name %></h2>
+
+  <table class="post-table">
+    <tr><th>日時</th><td><%= @event.started_at.strftime("%Y/%m/%d　%H:%M") %></td></tr>
+    <tr><th>水族館</th><td><%= link_to @event.aquarium.name, aquarium_path(@event.aquarium), class: "text-link" %></td></tr>
+    <tr><th>定員</th><td><%= @event.capacity %>人（予約 <%= @reserved_users.size %>人）</td></tr>
+    <tr><th>説明</th><td class="post-body"><%= @event.introduction %></td></tr>
+  </table>
+
+  <%# 予約のボタンは、会のメンバーだけに出す。日時を過ぎたときと、定員になったときは押せない %>
+  <% if @group.status_of(current_user) == "approved" %>
+    <% if @event.reserved_by?(current_user) %>
+      <%= button_to "予約を取り消す", group_event_reservations_path(@group, @event), method: :delete,
+            class: "btn btn-outline-danger btn-block btn-lg", disabled: @event.finished? %>
+    <% else %>
+      <%= button_to "予約する", group_event_reservations_path(@group, @event),
+            class: "btn btn-dark btn-block btn-lg", disabled: @event.finished? || @event.full? %>
+    <% end %>
+    <% if @event.finished? %>
+      <p class="text-center mt-2">日時を過ぎました</p>
+    <% elsif @event.full? %>
+      <p class="text-center mt-2">定員になりました</p>
+    <% end %>
+  <% end %>
+
+  <h2 class="section-title mt-5">予約した人</h2>
+  <% if @reserved_users.empty? %>
+    <p>まだ予約はありません</p>
+  <% else %>
+    <div class="group-members">
+      <% @reserved_users.each do |user| %>
+        <%= link_to user_path(user), class: "group-member" do %>
+          <span class="photo-box group-member-image"><%= image_or_penguin(user.profile_image) %></span>
+          <%= user.name %>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @group.user == current_user %>
+    <div class="group-buttons">
+      <% unless @event.finished? %>
+        <%= link_to "編集する", edit_group_event_path(@group, @event), class: "btn btn-light border-dark px-4" %>
+      <% end %>
+      <%= button_to "観察会を削除する", group_event_path(@group, @event), method: :delete, class: "btn btn-outline-danger px-4",
+            form: { data: { turbo_confirm: "この観察会を削除しますか？" } } %>
+    </div>
+  <% end %>
+
+  <p class="text-center mt-5"><%= link_to "会の詳細へ戻る", group_path(@group), class: "text-link" %></p>
+</div>

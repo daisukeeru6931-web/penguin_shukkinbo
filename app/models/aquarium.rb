@@ -1,5 +1,6 @@
 class Aquarium < ApplicationRecord
   has_many :posts, dependent: :restrict_with_error
+  has_many :events, dependent: :restrict_with_error
   has_many :exhibits, dependent: :destroy
   has_many :species, through: :exhibits
 

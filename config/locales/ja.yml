@@ -10,6 +10,8 @@ ja:
       favorite: いいね
       group: 推しペンギンの会
       group_user: 会への参加
+      event: 観察会
+      reservation: 観察会の予約
     attributes:
       user:
         name: 名前
@@ -47,6 +49,14 @@ ja:
         image: 会の画像
       group_user:
         status: 参加ステータス
+      event:
+        name: 観察会の名前
+        started_at: 日時
+        aquarium: 水族館
+        capacity: 定員
+        introduction: 説明
+      reservation:
+        user: 会員
   views:
     pagination:
       first: 最初

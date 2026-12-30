@@ -46,12 +46,13 @@
   </div>
 
   <h2 class="section-title mt-5">観察会</h2>
-  <p>予定されている観察会はありません</p>
+  <%= render "events", group: @group %>
 
   <% if owner %>
     <div class="group-buttons">
       <%= link_to "編集する", edit_group_path(@group), class: "btn btn-light border-dark" %>
       <%= link_to "参加申請の一覧（#{@group.group_users.count(&:applying?)}件）", group_permits_path(@group), class: "btn btn-light border-dark" %>
+      <%= link_to "観察会を作る", new_group_event_path(@group), class: "btn btn-light border-dark" %>
     </div>
   <% end %>
 

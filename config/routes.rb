@@ -24,6 +24,9 @@ Rails.application.routes.draw do
     resources :groups, except: [:destroy] do
       resource :group_users, only: [:create, :destroy]
       resources :permits, only: [:index, :update, :destroy]
+      resources :events, except: [:index] do
+        resource :reservations, only: [:create, :destroy]
+      end
     end
 
     # 会員情報の編集、退会、会員ページ

@@ -1,0 +1,14 @@
+<%# 会の詳細に出す、観察会の一覧（日時の順。過ぎた観察会も残す） %>
+<% events = group.events.includes(:aquarium, :reservations).order(:started_at, :id) %>
+<% if events.empty? %>
+  <p>予定されている観察会はありません</p>
+<% end %>
+<% events.each do |event| %>
+  <div class="permit">
+    <div class="permit-user">
+      <%= event.name %>　<%= event.started_at.strftime("%Y/%m/%d %H:%M") %><br>
+      <%= event.aquarium.name %>　予約 <%= event.reservations.size %>人／定員 <%= event.capacity %>人
+    </div>
+    <%= link_to "くわしく見る", group_event_path(group, event), class: "btn btn-light border-dark px-4" %>
+  </div>
+<% end %>

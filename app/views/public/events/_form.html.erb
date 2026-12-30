@@ -1,0 +1,37 @@
+<%# 観察会の作成と編集の入力欄 %>
+<div class="form-narrow">
+  <%= render "public/shared/errors", record: event %>
+
+  <%= form_with model: event, url: url do |f| %>
+    <div class="form-group">
+      <%= f.label :name, "観察会の名前（必須・30文字まで）" %>
+      <%= f.text_field :name, class: "form-control", placeholder: "例：第1回 観察会" %>
+      <%= field_error(event, :name) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :started_at, "日時（必須・過去は選べない）" %>
+      <%= f.datetime_local_field :started_at, class: "form-control", include_seconds: false,
+            min: Time.current.beginning_of_hour.strftime("%Y-%m-%dT%H:%M"), step: 600 %>
+      <%= field_error(event, :started_at) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :aquarium_id, "水族館（必須）" %>
+      <%= f.collection_select :aquarium_id, Aquarium.order(:id), :id, :name, { prompt: "水族館を選ぶ" }, { class: "form-control" } %>
+      <%= field_error(event, :aquarium) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :capacity, event.persisted? ? "定員（必須・予約した人数以上）" : "定員（必須・1人以上）" %>
+      <%= f.number_field :capacity, class: "form-control", placeholder: "10", min: 1 %>
+      <%= field_error(event, :capacity) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :introduction, "説明（任意・500文字まで）" %>
+      <%= f.text_area :introduction, class: "form-control", rows: 4, placeholder: "説明を入力" %>
+      <%= field_error(event, :introduction) %>
+    </div>
+    <div class="row mt-4">
+      <div class="col-4"><%= link_to "キャンセル", cancel_path, class: "btn btn-light border-dark btn-block btn-lg px-0" %></div>
+      <div class="col-8"><%= f.submit button, class: "btn btn-dark btn-block btn-lg" %></div>
+    </div>
+  <% end %>
+</div>

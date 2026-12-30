@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_30_050721) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_30_051632) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -57,6 +57,19 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_30_050721) do
     t.datetime "updated_at", null: false
     t.index ["post_id"], name: "index_comments_on_post_id"
     t.index ["user_id"], name: "index_comments_on_user_id"
+  end
+
+  create_table "events", force: :cascade do |t|
+    t.integer "group_id", null: false
+    t.integer "aquarium_id", null: false
+    t.string "name", null: false
+    t.datetime "started_at", null: false
+    t.integer "capacity", null: false
+    t.text "introduction"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["aquarium_id"], name: "index_events_on_aquarium_id"
+    t.index ["group_id"], name: "index_events_on_group_id"
   end
 
   create_table "exhibits", force: :cascade do |t|
@@ -113,6 +126,16 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_30_050721) do
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
+  create_table "reservations", force: :cascade do |t|
+    t.integer "event_id", null: false
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_id"], name: "index_reservations_on_event_id"
+    t.index ["user_id", "event_id"], name: "index_reservations_on_user_id_and_event_id", unique: true
+    t.index ["user_id"], name: "index_reservations_on_user_id"
+  end
+
   create_table "species", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
@@ -136,6 +159,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_30_050721) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "comments", "posts"
   add_foreign_key "comments", "users"
+  add_foreign_key "events", "aquariums"
+  add_foreign_key "events", "groups"
   add_foreign_key "exhibits", "aquariums"
   add_foreign_key "exhibits", "species"
   add_foreign_key "favorites", "posts"
@@ -146,4 +171,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_30_050721) do
   add_foreign_key "posts", "aquariums"
   add_foreign_key "posts", "species"
   add_foreign_key "posts", "users"
+  add_foreign_key "reservations", "events"
+  add_foreign_key "reservations", "users"
 end

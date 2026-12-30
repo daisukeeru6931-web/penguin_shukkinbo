@@ -1,0 +1,5 @@
+<% content_for :title, "観察会の編集｜ペンギン出勤簿" %>
+
+<h1 class="page-title">観察会の編集</h1>
+
+<%= render "form", event: @event, url: group_event_path(@group, @event), button: "更新する", cancel_path: group_event_path(@group, @event) %>
