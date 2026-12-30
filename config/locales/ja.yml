@@ -13,6 +13,7 @@ ja:
         password_confirmation: パスワード（確認）
         introduction: 自己紹介
         is_active: 会員ステータス
+        profile_image: 画像
       species:
         name: 種類の名前
       aquarium:

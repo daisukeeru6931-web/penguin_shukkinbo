@@ -1,10 +1,15 @@
 class User < ApplicationRecord
+  include ImageValidatable
+
   devise :database_authenticatable, :registerable, :rememberable, :validatable
 
   GUEST_EMAIL = "guest@example.com"
 
+  has_one_attached :profile_image
+
   validates :name, presence: true, length: { maximum: 20 }
   validates :introduction, length: { maximum: 200 }
+  validates_image :profile_image
 
   # ゲストを取り出す（いなければ、1件だけ作る）
   def self.guest
@@ -22,5 +27,10 @@ class User < ApplicationRecord
   # 退会した会員は、ログインできないようにする
   def active_for_authentication?
     super && is_active
+  end
+
+  # 退会する（会員は「退会」の状態で残す）
+  def withdraw
+    update!(is_active: false)
   end
 end

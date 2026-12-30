@@ -15,6 +15,13 @@ Rails.application.routes.draw do
     get "about" => "homes#about", as: "about"
     resources :aquariums, only: [:show]
     resources :maps, only: [:index, :show]
+
+    # 会員情報の編集、退会、会員ページ
+    get "users/information/edit" => "users#edit", as: "edit_user_information"
+    patch "users/information" => "users#update", as: "user_information"
+    get "users/unsubscribe" => "users#unsubscribe", as: "unsubscribe_users"
+    patch "users/withdraw" => "users#withdraw", as: "withdraw_users"
+    resources :users, only: [:show]
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

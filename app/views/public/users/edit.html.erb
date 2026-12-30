@@ -1,0 +1,37 @@
+<% content_for :title, "会員情報の編集｜ペンギン出勤簿" %>
+
+<h1 class="page-title">会員情報の編集</h1>
+
+<div class="form-narrow">
+  <%= render "public/shared/errors", record: @user %>
+
+  <%= form_with model: @user, url: user_information_path, method: :patch do |f| %>
+    <div class="photo-box user-image mx-auto mb-3">
+      <%= image_or_penguin(@user.profile_image) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :profile_image, "画像を変更（任意・JPEGかPNG・5MBまで）" %>
+      <%= f.file_field :profile_image, class: "form-control-file", accept: "image/jpeg,image/png" %>
+      <%= field_error(@user, :profile_image) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :name, "名前（必須・20文字まで）" %>
+      <%= f.text_field :name, class: "form-control", placeholder: "佐藤", autocomplete: "nickname" %>
+      <%= field_error(@user, :name) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :email, "メールアドレス（必須）" %>
+      <%= f.email_field :email, class: "form-control", placeholder: "sato@example.com", autocomplete: "email" %>
+      <%= field_error(@user, :email) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :introduction, "自己紹介（任意・200文字まで）" %>
+      <%= f.text_area :introduction, class: "form-control", rows: 4, placeholder: "自己紹介を入力" %>
+      <%= field_error(@user, :introduction) %>
+    </div>
+    <%= f.submit "保存する", class: "btn btn-dark btn-block btn-lg mt-4" %>
+  <% end %>
+
+  <p class="text-center mt-4"><%= link_to "退会はこちら", unsubscribe_users_path, class: "text-link" %></p>
+  <p class="text-center"><%= link_to "会員ページへ戻る", user_path(current_user), class: "text-link" %></p>
+</div>

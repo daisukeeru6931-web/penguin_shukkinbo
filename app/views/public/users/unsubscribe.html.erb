@@ -1,0 +1,21 @@
+<% content_for :title, "退会の確認｜ペンギン出勤簿" %>
+
+<h1 class="page-title">退会の確認</h1>
+
+<div class="page-narrow text-center">
+  <h2 class="unsubscribe-title">本当に退会しますか？</h2>
+  <p class="mb-5">
+    退会すると、記録、コメント、いいね、作った推しペンギンの会は消えます。<br>
+    推しペンギンの会への参加と、観察会の予約も取り消されます。<br>
+    会員情報は「退会」の状態で残ります。<br>
+    元に戻せません。同じメールアドレスでは、もう一度登録できません。
+  </p>
+  <div class="row">
+    <div class="col-6">
+      <%= link_to "退会しない", edit_user_information_path, class: "btn btn-light border-dark btn-block btn-lg" %>
+    </div>
+    <div class="col-6">
+      <%= button_to "退会する", withdraw_users_path, method: :patch, class: "btn btn-outline-danger btn-block btn-lg" %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<% content_for :title, "#{@user.name}さんのページ｜ペンギン出勤簿" %>
+
+<h1 class="page-title">会員ページ</h1>
+
+<div class="user-profile">
+  <div class="photo-box user-image">
+    <%= image_or_penguin(@user.profile_image) %>
+  </div>
+  <div class="user-text">
+    <h2 class="user-name"><%= @user.name %></h2>
+    <p class="user-introduction"><%= @user.introduction %></p>
+    <p class="mb-0">記録 0件</p>
+  </div>
+  <% if user_signed_in? && current_user == @user %>
+    <div class="user-buttons">
+      <%= link_to "編集する", edit_user_information_path, class: "btn btn-light border-dark btn-block" %>
+    </div>
+  <% end %>
+</div>
+
+<h2 class="section-title"><%= @user.name %>さんの記録</h2>
+<p>まだ記録がありません</p>

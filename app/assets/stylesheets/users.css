@@ -1,0 +1,74 @@
+/* 会員ページ */
+.user-profile {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 40px;
+}
+
+.user-image {
+  flex-shrink: 0;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.user-text {
+  flex: 1;
+  min-width: 0;
+  padding: 0 24px;
+}
+
+.user-name {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.user-introduction {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user-buttons {
+  width: 170px;
+}
+
+/* 投稿された画像（枠いっぱいに出す） */
+.photo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 文章を入れる欄 */
+.form-narrow textarea.form-control {
+  height: auto;
+}
+
+/* 退会の確認 */
+.unsubscribe-title {
+  margin: 48px 0 32px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* スマホの幅 */
+@media (max-width: 575px) {
+  .user-profile {
+    flex-wrap: wrap;
+  }
+
+  .user-image {
+    width: 96px;
+    height: 96px;
+  }
+
+  .user-text {
+    padding: 0 0 0 16px;
+  }
+
+  .user-buttons {
+    width: 100%;
+    margin-top: 16px;
+  }
+}

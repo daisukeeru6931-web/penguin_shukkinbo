@@ -10,6 +10,6 @@ class Public::RegistrationsController < Devise::RegistrationsController
 
   # 登録したあとに進む画面
   def after_sign_up_path_for(resource)
-    root_path
+    user_path(resource)
   end
 end

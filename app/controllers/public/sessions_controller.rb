@@ -11,7 +11,7 @@ class Public::SessionsController < Devise::SessionsController
 
   # ログインしたあとに進む画面
   def after_sign_in_path_for(resource)
-    root_path
+    resource.guest? ? root_path : user_path(resource)
   end
 
   private
