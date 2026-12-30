@@ -53,3 +53,64 @@ end
 Admin.find_or_create_by!(email: ENV.fetch("ADMIN_EMAIL")) do |admin|
   admin.password = ENV.fetch("ADMIN_PASSWORD")
 end
+
+# 見本の会員（メールアドレスは架空。パスワードは .env の TEST_USER_PASSWORD。書いていないときは、だれも入れない文字にする）
+password = ENV["TEST_USER_PASSWORD"].presence || SecureRandom.hex(16)
+users = [
+  ["佐藤", "sato@example.com", "コウテイペンギンが好きです。休みの日は水族館に行きます。"],
+  ["田中", "tanaka@example.com", "ペンギンの行進を見るのが好きです。"],
+  ["高橋", "takahashi@example.com", "全国の水族館を回っています。"],
+  ["伊藤", "ito@example.com", "子どもと一緒にペンギンに会いに行きます。"]
+].to_h do |name, email, introduction|
+  user = User.find_or_create_by!(email: email) do |new_user|
+    new_user.name = name
+    new_user.introduction = introduction
+    new_user.password = password
+  end
+  [name, user]
+end
+
+# 見本の記録：会員、水族館、種類、会えた日、ひとこと
+posts = [
+  ["佐藤", "愛知県こおりの港水族館", "コウテイ", "2026-12-06", "ゆっくり歩く姿がかわいかったです。"],
+  ["田中", "北海道ゆきあかり水族館", "オウサマ", "2026-12-08", "胸のオレンジ色がきれいでした。"],
+  ["高橋", "長崎県ぺたぺた水族館", "コガタ", "2026-12-12", "小さくて、ずっと見ていられます。"],
+  ["伊藤", "東京都ぺんぎん坂水族館", "フンボルト", "2026-12-13", "水の中では、とても速く泳いでいました。"],
+  ["佐藤", "大阪府にじいろ水族館", "ヒゲ", "2026-12-19", "あごの黒い線が、ひげのように見えました。"],
+  ["田中", "福岡県よつば水族館", "イワトビ", "2026-12-20", "岩の上をぴょんと跳んでいました。"],
+  ["高橋", "千葉県なのはな水族館", "ケープ", "2026-12-24", "仲間と並んで、日なたで休んでいました。"],
+  ["伊藤", "秋田県かまくら水族館", "アデリー", "2026-12-27", "目のまわりの白い輪が目立ちます。"]
+].map do |name, aquarium_name, kind, met_on, body|
+  aquarium = Aquarium.find_by!(name: aquarium_name)
+  species = Species.find_by!(name: "#{kind}ペンギン")
+  Post.find_or_create_by!(user: users[name], aquarium: aquarium, species: species, met_on: met_on) { |post| post.body = body }
+end
+
+# 見本のコメントといいね：会員、何番目の記録か、コメント
+[
+  ["田中", 0, "私も会いたいです。"],
+  ["高橋", 0, "歩き方がいいですよね。"],
+  ["佐藤", 1, "色がはっきりしていて、きれいですよね。"],
+  ["伊藤", 2, "今度、子どもと行ってみます。"],
+  ["佐藤", 5, "跳ぶところを見てみたいです。"]
+].each do |name, number, body|
+  Comment.find_or_create_by!(user: users[name], post: posts[number], body: body)
+  Favorite.find_or_create_by!(user: users[name], post: posts[number])
+end
+
+# 見本の推しペンギンの会と観察会（佐藤が作り、田中と高橋が参加する）
+group = Group.find_or_create_by!(name: "コウテイペンギンの会") do |new_group|
+  new_group.user = users["佐藤"]
+  new_group.introduction = "コウテイペンギンが好きな人の集まりです。"
+  new_group.rule = "やさしい言葉で話しましょう。"
+end
+%w[田中 高橋].each do |name|
+  GroupUser.find_or_create_by!(group: group, user: users[name]) { |group_user| group_user.status = :approved }
+end
+event = Event.find_or_create_by!(group: group, name: "コウテイペンギンの観察会") do |new_event|
+  new_event.aquarium = Aquarium.find_by!(name: "愛知県こおりの港水族館")
+  new_event.started_at = 60.days.from_now.change(hour: 10)
+  new_event.capacity = 10
+  new_event.introduction = "入口に集合して、みんなで行進を見ます。"
+end
+Reservation.find_or_create_by!(event: event, user: users["田中"]) unless event.finished?
