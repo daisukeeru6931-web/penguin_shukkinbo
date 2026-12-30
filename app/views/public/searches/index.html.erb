@@ -1,0 +1,29 @@
+<% content_for :title, "検索結果｜ペンギン出勤簿" %>
+
+<h1 class="page-title">検索結果</h1>
+
+<% if @word.empty? %>
+  <p class="text-center">キーワードを入力してください</p>
+<% else %>
+  <p class="search-count">「<%= @word %>」の検索結果　<%= (@users || @posts).total_count %>件</p>
+  <div class="search-tabs">
+    <%= link_to "記録", searches_path(range: "post", word: @word), class: "search-tab #{"search-tab-on" if @range == "post"}" %>
+    <%= link_to "会員", searches_path(range: "user", word: @word), class: "search-tab #{"search-tab-on" if @range == "user"}" %>
+  </div>
+
+  <% if @range == "user" %>
+    <%= render "users", users: @users %>
+  <% else %>
+    <%= render "species", species_list: @species if @species.any? %>
+    <% if @posts.any? %>
+      <div class="row">
+        <%= render partial: "public/posts/post", collection: @posts %>
+      </div>
+      <%= paginate @posts %>
+    <% elsif @species.any? %>
+      <p class="text-center">まだ記録がありません</p>
+    <% else %>
+      <p class="text-center">見つかりませんでした</p>
+    <% end %>
+  <% end %>
+<% end %>

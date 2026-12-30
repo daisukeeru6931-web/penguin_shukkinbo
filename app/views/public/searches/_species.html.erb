@@ -1,0 +1,29 @@
+<%# キーワードが当てはまった種類ごとに、会える水族館を出す（左が一覧、右が地図） %>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
+<%
+  # 地図のピンに渡すデータ（会える水族館。同じ館は1回だけ）
+  pins = species_list.flat_map(&:aquariums).uniq.map do |aquarium|
+    { name: aquarium.name, lat: aquarium.latitude.to_f, lng: aquarium.longitude.to_f,
+      url: map_path(aquarium), color: "red" }
+  end
+%>
+<div class="row mb-4">
+  <div class="col-md-6 mb-3">
+    <div class="search-aquariums">
+      <% species_list.each do |species| %>
+        <h2 class="section-title"><%= species.name %>に会える水族館　<%= species.aquariums.size %>館</h2>
+        <% species.aquariums.sort_by(&:id).each do |aquarium| %>
+          <%= link_to aquarium.name, aquarium_path(aquarium), class: "search-aquarium" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+  <div class="col-md-6 mb-3">
+    <div class="photo-box aquarium-map search-map">
+      <div id="map" data-pins="<%= pins.to_json %>"></div>
+    </div>
+  </div>
+</div>
+<%= render "public/maps/script" %>

@@ -13,6 +13,7 @@
 
   <body>
     <%= render "layouts/header" %>
+    <%= render "layouts/search" if user_signed_in? %>
 
     <% if notice %>
       <p class="flash flash-notice"><%= notice %></p>

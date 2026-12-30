@@ -20,6 +20,7 @@ Rails.application.routes.draw do
       resource :favorites, only: [:create, :destroy]
     end
     resources :favorites, only: [:index]
+    resources :searches, only: [:index]
 
     # 会員情報の編集、退会、会員ページ
     get "users/information/edit" => "users#edit", as: "edit_user_information"
