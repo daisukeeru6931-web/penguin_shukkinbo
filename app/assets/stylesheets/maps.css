@@ -324,3 +324,21 @@
   margin-right: 12px;
   border-radius: 50%;
 }
+
+/* 地図の左の欄の、ボタンと新しい記録 */
+.map-detail-buttons {
+  display: flex;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.map-detail-buttons .btn {
+  flex: 1;
+  padding: 10px 4px;
+  font-size: 15px;
+}
+
+.map-post {
+  height: auto;
+  background: #fff;
+}

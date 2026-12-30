@@ -1,0 +1,46 @@
+<%# トップの「今までの投稿」（真ん中に1件、左右に前と次。＜ ＞で切り替える） %>
+<div class="post-slider">
+  <% posts.each do |post| %>
+    <div class="post-card slide">
+      <%= link_to post_path(post), class: "post-card-link" do %>
+        <span class="photo-box slide-photo"><%= image_or_penguin(post.image) %></span>
+        <span class="post-card-text slide-text">
+          <strong><%= post.user.name %>さんの記録</strong>
+          <%= post.species.name %>に会えました
+        </span>
+      <% end %>
+    </div>
+  <% end %>
+  <% if posts.size > 1 %>
+    <button type="button" class="slide-button slide-back" aria-label="前の投稿">＜</button>
+    <button type="button" class="slide-button slide-forward" aria-label="次の投稿">＞</button>
+  <% end %>
+</div>
+
+<script>
+  // 何番目を真ん中に出すかを決めて、左右の投稿も入れ替える
+  window.setSlider = function () {
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const count = slides.length;
+    let current = 0;
+    const show = function () {
+      slides.forEach(function (slide, index) {
+        const distance = (index - current + count) % count;
+        slide.classList.toggle("slide-current", distance === 0);
+        slide.classList.toggle("slide-next", distance === 1);
+        slide.classList.toggle("slide-prev", count > 2 && distance === count - 1);
+      });
+    };
+    show();
+    if (count < 2) return;
+    document.querySelector(".slide-back").onclick = function () {
+      current = (current - 1 + count) % count;
+      show();
+    };
+    document.querySelector(".slide-forward").onclick = function () {
+      current = (current + 1) % count;
+      show();
+    };
+  };
+  window.setSlider();
+</script>

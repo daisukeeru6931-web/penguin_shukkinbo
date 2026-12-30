@@ -1,0 +1,78 @@
+/* トップの「今までの投稿」：左の投稿、＜、真ん中の投稿、＞、右の投稿 */
+.post-slider {
+  display: grid;
+  grid-template-columns: 1fr 90px minmax(0, 520px) 90px 1fr;
+  align-items: center;
+}
+
+.slide {
+  display: none;
+  grid-row: 1;
+  align-self: stretch;
+}
+
+.slide-current {
+  display: block;
+  grid-column: 3;
+}
+
+.slide-prev {
+  display: block;
+  grid-column: 1;
+  border-left: 0;
+}
+
+.slide-next {
+  display: block;
+  grid-column: 5;
+  border-right: 0;
+}
+
+.slide-photo {
+  height: 220px;
+  border-width: 0 0 1px;
+}
+
+.slide-text {
+  padding: 24px 12px;
+  text-align: center;
+}
+
+/* 左右の投稿は、写真だけを見せる */
+.slide-prev .slide-text,
+.slide-next .slide-text {
+  display: none;
+}
+
+.slide-button {
+  grid-row: 1;
+  justify-self: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #333;
+  border-radius: 50%;
+  color: #333;
+  font-size: 20px;
+}
+
+.slide-back {
+  grid-column: 2;
+}
+
+.slide-forward {
+  grid-column: 4;
+}
+
+/* スマホの幅：真ん中の投稿だけを出す */
+@media (max-width: 767px) {
+  .post-slider {
+    grid-template-columns: 0 64px minmax(0, 1fr) 64px 0;
+  }
+
+  .slide-prev,
+  .slide-next {
+    display: none;
+  }
+}

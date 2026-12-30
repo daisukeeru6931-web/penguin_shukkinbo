@@ -28,8 +28,11 @@
 <section class="top-section">
   <div class="container">
     <h2 class="top-title">今までの投稿</h2>
-    <p class="text-center mb-0">まだ記録がありません</p>
+    <% if @posts.empty? %>
+      <p class="text-center mb-0">まだ記録がありません</p>
+    <% end %>
   </div>
+  <%= render "posts", posts: @posts if @posts.any? %>
 </section>
 
 <section class="top-section">

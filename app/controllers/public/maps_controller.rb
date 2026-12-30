@@ -15,11 +15,15 @@ class Public::MapsController < ApplicationController
 
     # 地図のピン：種類を選んだときは、合わない水族館も灰色で出すため、全部を取り出す
     @pins = @selected_species ? Aquarium.order(:id) : @aquariums
+
+    # 選んだ種類の記録が、水族館ごとに何件あるか
+    @post_counts = @selected_species.posts.group(:aquarium_id).count if @selected_species
   end
 
   # 水族館を1つ選んだとき
   def show
     @aquarium = Aquarium.find(params[:id])
     @species = @aquarium.species.order(:id)
+    @post = @aquarium.posts.newest.first
   end
 end

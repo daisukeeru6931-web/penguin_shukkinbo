@@ -38,10 +38,28 @@
         <% end %>
       <% end %>
 
-      <%= link_to "くわしく見る", aquarium_path(@aquarium), class: "btn btn-light border-dark btn-block my-4" %>
+      <div class="map-detail-buttons">
+        <%= link_to "くわしく見る", aquarium_path(@aquarium), class: "btn btn-light border-dark" %>
+        <% if member? %>
+          <%= link_to "記録を投稿する", new_post_path(aquarium_id: @aquarium.id), class: "btn btn-dark" %>
+        <% end %>
+      </div>
 
       <h3 class="section-title">新しい記録</h3>
-      <p class="mb-0">まだ記録がありません</p>
+      <% if @post %>
+        <div class="post-card map-post">
+          <%= link_to post_path(@post), class: "post-card-link" do %>
+            <span class="photo-box post-card-photo"><%= image_or_penguin(@post.image) %></span>
+            <span class="post-card-text">
+              <strong><%= @post.user.name %>さんの記録</strong>
+              <%= @post.species.name %>に会えました<br>
+              <small><%= @post.met_on.strftime("%Y/%m/%d") %></small>
+            </span>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="mb-0">まだ記録がありません</p>
+      <% end %>
     </div>
   </div>
 </div>

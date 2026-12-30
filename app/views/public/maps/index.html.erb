@@ -74,7 +74,7 @@
             <strong><%= aquarium.name %></strong>
             <%= aquarium.prefecture %><br>
             <% if @selected_species %>
-              <%= @selected_species.name %>の記録 0件
+              <%= @selected_species.name %>の記録 <%= @post_counts.fetch(aquarium.id, 0) %>件
             <% elsif names.size > 4 %>
               <%= names.first(3).join("、") %> ほか<%= names.size - 3 %>種
             <% else %>
