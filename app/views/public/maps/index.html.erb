@@ -1,0 +1,125 @@
+<% content_for :title, "水族館の地図｜ペンギン出勤簿" %>
+<% content_for :main_class, "map-page" %>
+
+<h1 class="page-title map-title">水族館の地図</h1>
+
+<div class="map-layout">
+  <div class="map-area">
+    <div id="map" data-aquariums="<%= @aquariums.map { |aquarium|
+      { name: aquarium.name, lat: aquarium.latitude.to_f, lng: aquarium.longitude.to_f,
+        count: aquarium.species.size, url: aquarium_path(aquarium) }
+    }.to_json %>"></div>
+    <button type="button" id="current-location" class="map-button">現在地</button>
+  </div>
+
+  <div class="map-list">
+    <h2 class="section-title">水族館の一覧</h2>
+    <% @aquariums.each do |aquarium| %>
+      <% names = aquarium.species.sort_by(&:id).map { |species| species.name.delete_suffix("ペンギン") } %>
+      <%= link_to aquarium_path(aquarium), class: "map-card" do %>
+        <span class="photo-box map-card-photo">
+          <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
+        </span>
+        <span class="map-card-text">
+          <strong><%= aquarium.name %></strong>
+          <%= aquarium.prefecture %><br>
+          <% if names.size > 4 %>
+            <%= names.first(3).join("、") %> ほか<%= names.size - 3 %>種
+          <% else %>
+            <%= names.join("、") %>
+          <% end %>
+        </span>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<script>
+  // 地図を作り、ピンを立てる
+  window.initMap = function () {
+    const mapBox = document.getElementById("map");
+    const locationButton = document.getElementById("current-location");
+    if (!mapBox) return;
+
+    const map = new google.maps.Map(mapBox, {
+      center: { lat: 36.5, lng: 137.0 },
+      zoom: 5,
+      mapId: "DEMO_MAP_ID",
+      streetViewControl: false,
+      fullscreenControl: false,
+      cameraControl: false,
+      zoomControl: true
+    });
+
+    // 水族館を1館ずつ取り出して、ピンを立てる
+    const bounds = new google.maps.LatLngBounds();
+    JSON.parse(mapBox.dataset.aquariums).forEach(function (aquarium) {
+      const position = { lat: aquarium.lat, lng: aquarium.lng };
+      const marker = new google.maps.marker.AdvancedMarkerElement({
+        map: map,
+        position: position,
+        title: aquarium.name,
+        content: createPin(aquarium)
+      });
+      marker.addListener("click", function () {
+        window.location.href = aquarium.url;
+      });
+      bounds.extend(position);
+    });
+
+    // 全部のピンが入る大きさにする
+    map.fitBounds(bounds);
+
+    // 近づいたときだけ、ピンの下に名前も出す
+    map.addListener("zoom_changed", function () {
+      mapBox.classList.toggle("show-names", map.getZoom() >= 8);
+    });
+
+    // 「現在地」を押したら、青い丸を出して、そこへ動く
+    map.controls[google.maps.ControlPosition.RIGHT_BOTTOM].push(locationButton);
+    let currentMarker = null;
+    locationButton.onclick = function () {
+      navigator.geolocation.getCurrentPosition(function (result) {
+        const position = { lat: result.coords.latitude, lng: result.coords.longitude };
+        if (currentMarker) currentMarker.map = null;
+        const dot = document.createElement("div");
+        dot.className = "current-dot";
+        currentMarker = new google.maps.marker.AdvancedMarkerElement({
+          map: map, position: position, title: "現在地", content: dot
+        });
+        map.setCenter(position);
+        map.setZoom(9);
+      }, function () {
+        alert("現在地を取得できませんでした");
+      });
+    };
+  };
+
+  // ピンの形（上がピン、下が「名前」と「○種」）
+  window.createPin = function (aquarium) {
+    const pin = document.createElement("div");
+    pin.className = "map-pin";
+    const mark = document.createElement("span");
+    mark.className = "map-pin-mark";
+    const label = document.createElement("span");
+    label.className = "map-pin-label";
+    const name = document.createElement("span");
+    name.className = "map-pin-name";
+    name.textContent = aquarium.name;
+    const count = document.createElement("strong");
+    count.textContent = aquarium.count + "種";
+    label.append(name, count);
+    pin.append(mark, label);
+    return pin;
+  };
+
+  // Googleの地図を読み込む（読み込み済みなら、そのまま地図を作る）
+  if (window.google && window.google.maps) {
+    window.initMap();
+  } else {
+    const script = document.createElement("script");
+    script.src = "https://maps.googleapis.com/maps/api/js?key=<%= ENV["GOOGLE_MAPS_API_KEY"] %>&libraries=marker&language=ja&region=JP&loading=async&callback=initMap";
+    script.async = true;
+    document.head.append(script);
+  }
+</script>

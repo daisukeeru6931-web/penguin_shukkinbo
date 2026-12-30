@@ -4,6 +4,7 @@ Rails.application.routes.draw do
     root to: "homes#top"
     get "about" => "homes#about", as: "about"
     resources :aquariums, only: [:show]
+    resources :maps, only: [:index]
   end
 
   get "up" => "rails/health#show", as: :rails_health_check
