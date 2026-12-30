@@ -1,6 +1,6 @@
 class Public::CommentsController < ApplicationController
   before_action :authenticate_user!
-  before_action :reject_guest
+  before_action :reject_non_member
 
   # コメントを送る
   def create

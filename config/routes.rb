@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   # 会員のログイン、ログアウト
-  devise_for :users, skip: [:registrations], controllers: { sessions: "public/sessions" }
+  devise_for :users, skip: [:registrations, :confirmations], controllers: { sessions: "public/sessions" }
 
   # 会員の新規登録、ゲストログイン
   devise_scope :user do
@@ -47,6 +47,8 @@ Rails.application.routes.draw do
     end
 
     # 会員情報の編集、退会、会員ページ
+    get "users/confirmation" => "confirmations#show", as: "user_confirmation"
+    post "users/confirmation" => "confirmations#create"
     get "users/information/edit" => "users#edit", as: "edit_user_information"
     patch "users/information" => "users#update", as: "user_information"
     get "users/unsubscribe" => "users#unsubscribe", as: "unsubscribe_users"

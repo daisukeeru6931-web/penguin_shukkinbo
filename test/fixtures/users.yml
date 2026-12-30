@@ -2,13 +2,16 @@ sato:
   name: 佐藤
   email: sato@example.com
   encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>
+  confirmed_at: 2026-12-26 10:00:00
 
 suzuki:
   name: 鈴木
   email: suzuki@example.com
   encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>
+  confirmed_at: 2026-12-26 10:00:00
 
 guest:
   name: ゲスト
   email: guest@example.com
   encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>
+  confirmed_at: 2026-12-26 10:00:00

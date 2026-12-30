@@ -1,0 +1,5 @@
+<% url = user_confirmation_url(confirmation_token: @token) %>
+<p><%= @resource.name %>さん</p>
+<p>ペンギン出勤簿です。次のリンクを押して、メールアドレスの確認をしてください。</p>
+<p><%= link_to url, url %></p>
+<p>リンクの期限は3日です。心当たりがないときは、このメールを消してください。</p>

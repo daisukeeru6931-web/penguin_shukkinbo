@@ -1,6 +1,6 @@
 class Public::FavoritesController < ApplicationController
   before_action :authenticate_user!
-  before_action :reject_guest
+  before_action :reject_non_member
 
   # いいねした記録の一覧（自分がいいねした記録だけ）
   def index

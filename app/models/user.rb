@@ -1,7 +1,7 @@
 class User < ApplicationRecord
   include ImageValidatable
 
-  devise :database_authenticatable, :registerable, :rememberable, :validatable
+  devise :database_authenticatable, :registerable, :rememberable, :validatable, :confirmable
 
   GUEST_EMAIL = "guest@example.com"
 
@@ -22,6 +22,7 @@ class User < ApplicationRecord
     find_or_create_by!(email: GUEST_EMAIL) do |user|
       user.name = "ゲスト"
       user.password = SecureRandom.hex(10)
+      user.skip_confirmation!
     end
   end
 

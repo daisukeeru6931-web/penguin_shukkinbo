@@ -2,6 +2,10 @@
 
 <h1 class="page-title">会員ページ</h1>
 
+<% if user_signed_in? && current_user == @user && (!@user.confirmed? || @user.pending_reconfirmation?) %>
+  <%= render "confirmation", user: @user %>
+<% end %>
+
 <div class="user-profile">
   <div class="photo-box user-image">
     <%= image_or_penguin(@user.profile_image) %>
@@ -14,7 +18,9 @@
   <% if user_signed_in? && current_user == @user %>
     <div class="user-buttons">
       <%= link_to "編集する", edit_user_information_path, class: "btn btn-light border-dark btn-block" %>
-      <%= link_to "投稿する", new_post_path, class: "btn btn-dark btn-block" %>
+      <% if member? %>
+        <%= link_to "投稿する", new_post_path, class: "btn btn-dark btn-block" %>
+      <% end %>
     </div>
   <% end %>
 </div>

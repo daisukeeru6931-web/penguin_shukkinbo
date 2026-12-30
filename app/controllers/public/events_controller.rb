@@ -1,6 +1,6 @@
 class Public::EventsController < ApplicationController
   before_action :authenticate_user!
-  before_action :reject_guest, except: [:show]
+  before_action :reject_non_member, except: [:show]
   before_action :set_group
   before_action :reject_other_user, except: [:show]
   before_action :set_event, only: [:show, :edit, :update, :destroy]

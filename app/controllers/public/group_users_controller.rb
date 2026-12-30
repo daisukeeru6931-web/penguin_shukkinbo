@@ -1,6 +1,6 @@
 class Public::GroupUsersController < ApplicationController
   before_action :authenticate_user!
-  before_action :reject_guest
+  before_action :reject_non_member
   before_action :set_group
 
   # 参加を申請する（会を作った人が承認するまで「申請中」）

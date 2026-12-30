@@ -1,6 +1,6 @@
 class Public::PostsController < ApplicationController
   before_action :authenticate_user!, except: [:index, :show]
-  before_action :reject_guest, except: [:index, :show]
+  before_action :reject_non_member, except: [:index, :show]
   before_action :set_my_post, only: [:edit, :update, :destroy]
 
   # 会えた記録の一覧（1ページに6件）

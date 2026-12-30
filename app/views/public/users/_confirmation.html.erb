@@ -1,0 +1,13 @@
+<%# メールアドレスの確認がすんでいないときのお知らせ（自分のページだけに出す） %>
+<div class="info-box d-sm-flex justify-content-between align-items-center">
+  <p class="mb-3 mb-sm-0 mr-sm-3">
+    <% if user.pending_reconfirmation? %>
+      新しいメールアドレス（<%= user.unconfirmed_email %>）の確認がすんでいません。<br>
+      届いたメールのリンクを押すと、確認がすみます。
+    <% else %>
+      メールアドレスの確認がすんでいません。<br>
+      届いたメールのリンクを押すと、投稿などができるようになります。
+    <% end %>
+  </p>
+  <%= button_to "もう一度送る", user_confirmation_path, class: "btn btn-light border-dark text-nowrap" %>
+</div>

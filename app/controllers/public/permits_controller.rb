@@ -1,6 +1,6 @@
 class Public::PermitsController < ApplicationController
   before_action :authenticate_user!
-  before_action :reject_guest
+  before_action :reject_non_member
   before_action :set_my_group
 
   # 参加申請の一覧（申請中だけ。1ページに10件）

@@ -1,6 +1,6 @@
 class Public::GroupsController < ApplicationController
   before_action :authenticate_user!
-  before_action :reject_guest, except: [:index, :show]
+  before_action :reject_non_member, except: [:index, :show]
   before_action :set_my_group, only: [:edit, :update]
 
   # 会の一覧（名前で探せる。1ページに10件）

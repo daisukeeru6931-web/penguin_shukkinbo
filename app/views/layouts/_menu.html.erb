@@ -3,8 +3,10 @@
   <button type="button" class="menu-item">×　閉じる</button>
   <%= link_to "トップ", root_path, class: "menu-item" %>
   <%= link_to "アバウト", about_path, class: "menu-item" %>
-  <% if member? %>
+  <% if registered? %>
     <%= link_to "会員ページ", user_path(current_user), class: "menu-item" %>
+  <% end %>
+  <% if member? %>
     <%= link_to "記録を投稿する", new_post_path, class: "menu-item" %>
   <% end %>
   <%= link_to "会えた記録の一覧", posts_path, class: "menu-item" %>
@@ -15,7 +17,7 @@
   <% if user_signed_in? %>
     <%= link_to "推しペンギンの会の一覧", groups_path, class: "menu-item" %>
   <% end %>
-  <% if member? %>
+  <% if registered? %>
     <%= link_to "会員情報の編集", edit_user_information_path, class: "menu-item" %>
   <% end %>
   <% if user_signed_in? %>

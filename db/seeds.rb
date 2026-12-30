@@ -66,6 +66,7 @@ users = [
     new_user.name = name
     new_user.introduction = introduction
     new_user.password = password
+    new_user.skip_confirmation!
   end
   [name, user]
 end

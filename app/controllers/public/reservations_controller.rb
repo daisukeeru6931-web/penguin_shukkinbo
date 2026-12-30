@@ -1,6 +1,6 @@
 class Public::ReservationsController < ApplicationController
   before_action :authenticate_user!
-  before_action :reject_guest
+  before_action :reject_non_member
   before_action :set_event
 
   # 予約する（同時に押されても定員を超えないように、1人ずつ順番に処理する）
