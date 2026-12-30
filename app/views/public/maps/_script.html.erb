@@ -91,7 +91,7 @@
       document.getElementById("species-dialog").showModal();
     };
   }
-  document.getElementById("species-close").onclick = function () {
+  if (document.getElementById("species-close")) document.getElementById("species-close").onclick = function () {
     document.getElementById("species-dialog").close();
   };
 

@@ -16,4 +16,10 @@ class Public::MapsController < ApplicationController
     # 地図のピン：種類を選んだときは、合わない水族館も灰色で出すため、全部を取り出す
     @pins = @selected_species ? Aquarium.order(:id) : @aquariums
   end
+
+  # 水族館を1つ選んだとき
+  def show
+    @aquarium = Aquarium.find(params[:id])
+    @species = @aquarium.species.order(:id)
+  end
 end

@@ -279,3 +279,48 @@
     padding: 16px;
   }
 }
+/* 水族館を選んだときの、左の欄 */
+.map-detail {
+  padding: 16px;
+}
+
+.map-back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #333;
+  text-decoration: underline;
+}
+
+.map-detail-photo {
+  height: 180px;
+  margin-bottom: 12px;
+}
+
+.map-detail-name {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.map-species-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid #333;
+  color: #333;
+}
+
+.map-species-row:hover {
+  color: #333;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.map-species-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  margin-right: 12px;
+  border-radius: 50%;
+}

@@ -1,0 +1,49 @@
+<% content_for :title, "#{@aquarium.name}の地図｜ペンギン出勤簿" %>
+<% content_for :main_class, "map-page" %>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
+
+<%
+  # 地図のピンに渡すデータ（選んだ水族館の1館だけ）
+  pins = [{ name: @aquarium.name, lat: @aquarium.latitude.to_f, lng: @aquarium.longitude.to_f,
+            url: aquarium_path(@aquarium), color: "red" }]
+%>
+
+<h1 class="page-title map-title">水族館の地図</h1>
+
+<div class="map-layout">
+  <div class="map-area">
+    <div id="map" data-pins="<%= pins.to_json %>"></div>
+    <button type="button" id="current-location" class="map-button">現在地</button>
+  </div>
+
+  <div class="map-side">
+    <div class="map-results map-detail">
+      <%= link_to "← 一覧に戻る", maps_path, class: "map-back" %>
+
+      <div class="photo-box map-detail-photo">
+        <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
+      </div>
+      <h2 class="map-detail-name"><%= @aquarium.name %></h2>
+      <p><%= @aquarium.address %></p>
+
+      <h3 class="section-title">会えるペンギン <%= @species.size %>種</h3>
+      <% @species.each do |species| %>
+        <%= link_to maps_path(species_id: species.id), class: "map-species-row" do %>
+          <span class="photo-box map-species-icon">
+            <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
+          </span>
+          <%= species.name %>
+        <% end %>
+      <% end %>
+
+      <%= link_to "くわしく見る", aquarium_path(@aquarium), class: "btn btn-light border-dark btn-block my-4" %>
+
+      <h3 class="section-title">新しい記録</h3>
+      <p class="mb-0">まだ記録がありません</p>
+    </div>
+  </div>
+</div>
+
+<%= render "script" %>

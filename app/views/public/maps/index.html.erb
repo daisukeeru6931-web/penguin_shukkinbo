@@ -11,7 +11,7 @@
     color = "black"
     color = match_ids.include?(aquarium.id) ? "red" : "gray" if @selected_species
     { name: aquarium.name, lat: aquarium.latitude.to_f, lng: aquarium.longitude.to_f,
-      url: aquarium_path(aquarium), color: color }
+      url: map_path(aquarium), color: color }
   end
 %>
 
@@ -66,7 +66,7 @@
 
       <% @aquariums.each do |aquarium| %>
         <% names = aquarium.species.sort_by(&:id).map { |species| species.name.delete_suffix("ペンギン") } %>
-        <%= link_to aquarium_path(aquarium), class: "map-card" do %>
+        <%= link_to map_path(aquarium), class: "map-card" do %>
           <span class="photo-box map-card-photo">
             <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
           </span>
