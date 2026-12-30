@@ -1,0 +1,33 @@
+<%# 記録の詳細の、コメントの一覧と入力欄 %>
+<% comments = post.comments.includes(user: { profile_image_attachment: :blob }).order(:id).load %>
+<section id="comments">
+  <h2 class="section-title mb-3">コメント <%= comments.size %>件</h2>
+
+  <% comments.each do |item| %>
+    <div class="comment">
+      <%= link_to user_path(item.user), class: "photo-box user-icon", "aria-label": "#{item.user.name}さんのページ" do %>
+        <%= image_or_penguin(item.user.profile_image) %>
+      <% end %>
+      <div class="comment-text">
+        <%= link_to item.user.name, user_path(item.user), class: "comment-name" %>
+        <small class="ml-2"><%= item.created_at.strftime("%Y/%m/%d") %></small>
+        <p class="comment-body"><%= item.body %></p>
+      </div>
+      <% if user_signed_in? && item.user_id == current_user.id %>
+        <%= button_to "削除", post_comment_path(post, item), method: :delete, class: "btn btn-sm btn-outline-danger px-3",
+              form: { data: { turbo_confirm: "このコメントを削除しますか？" } } %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if member? %>
+    <%= form_with model: comment, url: post_comments_path(post), class: "mt-4" do |f| %>
+      <div class="d-flex">
+        <%= f.text_area :body, class: "form-control comment-input", rows: 2,
+              placeholder: "コメントを入力（必須・140文字まで）", "aria-label": "コメント" %>
+        <%= f.submit "送信", class: "btn btn-dark px-4 ml-3 text-nowrap" %>
+      </div>
+      <%= field_error(comment, :body) %>
+    <% end %>
+  <% end %>
+</section>

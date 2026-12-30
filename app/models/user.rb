@@ -6,6 +6,8 @@ class User < ApplicationRecord
   GUEST_EMAIL = "guest@example.com"
 
   has_many :posts, dependent: :destroy
+  has_many :comments, dependent: :destroy
+  has_many :favorites, dependent: :destroy
   has_one_attached :profile_image
 
   validates :name, presence: true, length: { maximum: 20 }
@@ -34,6 +36,8 @@ class User < ApplicationRecord
   def withdraw
     transaction do
       posts.destroy_all
+      comments.destroy_all
+      favorites.destroy_all
       update!(is_active: false)
     end
   end

@@ -1,0 +1,14 @@
+<%# いいねのボタン（会員は押せる。ゲストとログイン前は、数を見るだけ） %>
+<div id="favorite_<%= post.id %>" class="favorite">
+  <% if !member? %>
+    ♡ <span class="favorite-text">いいね</span> <%= post.favorites.size %>
+  <% elsif post.favorited_by?(current_user) %>
+    <%= button_to post_favorites_path(post), method: :delete, class: "favorite-button favorite-on", "aria-label": "いいねを取り消す" do %>
+      ♥ <span class="favorite-text">いいね</span> <%= post.favorites.size %>
+    <% end %>
+  <% else %>
+    <%= button_to post_favorites_path(post), class: "favorite-button", "aria-label": "いいねする" do %>
+      ♡ <span class="favorite-text">いいね</span> <%= post.favorites.size %>
+    <% end %>
+  <% end %>
+</div>

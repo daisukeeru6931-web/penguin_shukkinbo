@@ -1,0 +1,81 @@
+/* いいね */
+.favorite,
+.favorite form {
+  display: inline-block;
+}
+
+.favorite-button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #333;
+}
+
+.favorite-on {
+  color: #d93025;
+}
+
+/* カードでは、数だけを出す */
+.post-card .favorite-text {
+  display: none;
+}
+
+.post-counts {
+  padding: 0 12px 12px;
+}
+
+.slide .post-counts {
+  text-align: center;
+}
+
+.slide-prev .post-counts,
+.slide-next .post-counts {
+  display: none;
+}
+
+/* 記録の詳細では、枠を付けて大きく出す */
+.post-favorite {
+  margin: 24px 0 32px;
+}
+
+.post-favorite .favorite {
+  padding: 8px 24px;
+  border: 1px solid #333;
+  border-radius: 6px;
+}
+
+.post-favorite .favorite:has(.favorite-button) {
+  padding: 0;
+}
+
+.post-favorite .favorite-button {
+  padding: 8px 24px;
+}
+
+/* コメント */
+.comment {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.comment-text {
+  flex: 1;
+  min-width: 0;
+  padding-right: 12px;
+}
+
+.comment-name {
+  color: #333;
+  font-weight: bold;
+}
+
+.comment-body {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comment-input {
+  border-color: #333;
+}

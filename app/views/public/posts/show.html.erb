@@ -30,5 +30,8 @@
   </table>
   <p class="post-body"><%= @post.body %></p>
 
+  <div class="post-favorite"><%= render "public/favorites/button", post: @post %></div>
+  <%= render "public/comments/comments", post: @post, comment: Comment.new %>
+
   <p class="text-center mt-5"><%= link_to "会えた記録の一覧へ戻る", posts_path, class: "text-link" %></p>
 </div>

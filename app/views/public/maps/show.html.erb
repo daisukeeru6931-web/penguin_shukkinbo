@@ -56,6 +56,7 @@
               <small><%= @post.met_on.strftime("%Y/%m/%d") %></small>
             </span>
           <% end %>
+          <%= render "public/posts/counts", post: @post %>
         </div>
       <% else %>
         <p class="mb-0">まだ記録がありません</p>

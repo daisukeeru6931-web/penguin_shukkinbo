@@ -5,6 +5,9 @@ class Post < ApplicationRecord
   belongs_to :species
   belongs_to :aquarium
 
+  has_many :comments, dependent: :destroy
+  has_many :favorites, dependent: :destroy
+
   has_one_attached :image
 
   validates :met_on, presence: true
@@ -15,6 +18,14 @@ class Post < ApplicationRecord
 
   # 投稿した日が新しい順
   scope :newest, -> { order(created_at: :desc, id: :desc) }
+
+  # カードに出すものを、まとめて取り出す
+  scope :for_cards, -> { includes(:user, :species, :aquarium, :favorites, :comments).with_attached_image.newest }
+
+  # この会員が、いいねをしているか
+  def favorited_by?(user)
+    favorites.any? { |favorite| favorite.user_id == user.id }
+  end
 
   private
 

@@ -1,0 +1,12 @@
+<% content_for :title, "いいねした記録の一覧｜ペンギン出勤簿" %>
+
+<h1 class="page-title">いいねした記録の一覧</h1>
+
+<% if @posts.empty? %>
+  <p class="text-center">いいねした記録はありません</p>
+<% else %>
+  <div class="row">
+    <%= render partial: "public/posts/post", collection: @posts %>
+  </div>
+  <%= paginate @posts %>
+<% end %>

@@ -9,6 +9,7 @@
           <%= post.species.name %>に会えました
         </span>
       <% end %>
+      <%= render "public/posts/counts", post: post %>
     </div>
   <% end %>
   <% if posts.size > 1 %>

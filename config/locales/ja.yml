@@ -6,6 +6,8 @@ ja:
       aquarium: 水族館
       exhibit: 水族館にいる種類
       post: 会えた記録
+      comment: コメント
+      favorite: いいね
     attributes:
       user:
         name: 名前
@@ -34,6 +36,8 @@ ja:
         met_on: 会えた日
         body: ひとこと
         image: 写真
+      comment:
+        body: コメント
   views:
     pagination:
       first: 最初

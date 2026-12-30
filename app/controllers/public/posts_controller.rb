@@ -5,7 +5,7 @@ class Public::PostsController < ApplicationController
 
   # 会えた記録の一覧（1ページに6件）
   def index
-    @posts = Post.includes(:user, :species, :aquarium).with_attached_image.newest.page(params[:page]).per(6)
+    @posts = Post.for_cards.page(params[:page]).per(6)
   end
 
   def show

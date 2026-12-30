@@ -1,0 +1,5 @@
+<%# カードの下に出す、いいねとコメントの数 %>
+<div class="post-counts">
+  <%= render "public/favorites/button", post: post %>
+  <span class="ml-4">コメント <%= post.comments.size %></span>
+</div>
