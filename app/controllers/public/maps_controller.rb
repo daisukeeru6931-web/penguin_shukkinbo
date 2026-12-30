@@ -1,7 +1,7 @@
 class Public::MapsController < ApplicationController
   def index
     # 選ぶ欄に並べるもの
-    @species = Species.order(:id)
+    @species = Species.with_attached_image.order(:id)
     @prefectures = Aquarium.order(:id).pluck(:prefecture).uniq
 
     # 選んでいるもの
@@ -9,7 +9,7 @@ class Public::MapsController < ApplicationController
     @selected_prefecture = params[:prefecture].presence
 
     # 左の一覧：選んだものに合う水族館
-    @aquariums = Aquarium.includes(:species).order(:id)
+    @aquariums = Aquarium.includes(:species).with_attached_image.order(:id)
     @aquariums = @aquariums.where(prefecture: @selected_prefecture) if @selected_prefecture
     @aquariums = @aquariums.where(id: @selected_species.aquarium_ids) if @selected_species
 
@@ -23,7 +23,7 @@ class Public::MapsController < ApplicationController
   # 水族館を1つ選んだとき
   def show
     @aquarium = Aquarium.find(params[:id])
-    @species = @aquarium.species.order(:id)
+    @species = @aquarium.species.with_attached_image.order(:id)
     @post = @aquarium.posts.newest.first
   end
 end

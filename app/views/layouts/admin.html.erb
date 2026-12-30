@@ -25,6 +25,7 @@
         <%= link_to "会員", admin_users_path, class: "admin-menu-item" %>
         <%= link_to "コメント", admin_comments_path, class: "admin-menu-item" %>
         <%= link_to "推しペンギンの会", admin_groups_path, class: "admin-menu-item" %>
+        <%= link_to "ペンギンの種類", admin_species_index_path, class: "admin-menu-item" %>
         <%= link_to "記録", admin_posts_path, class: "admin-menu-item" %>
         <%= button_to "ログアウト", destroy_admin_session_path, method: :delete, class: "admin-menu-item", form_class: "admin-menu-form" %>
       </nav>

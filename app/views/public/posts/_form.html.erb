@@ -26,11 +26,11 @@
       <span class="form-title">会えたペンギンの種類（必須）</span>
       <p id="species-guide" class="species-guide">先に水族館を選ぶと、<br>その水族館にいる種類が、ここに並びます</p>
       <div id="species-choices" class="species-choices" data-species-map="<%= species_map.to_json %>">
-        <% Species.order(:id).each do |species| %>
+        <% Species.with_attached_image.order(:id).each do |species| %>
           <label class="species-choice" data-species-id="<%= species.id %>" hidden>
             <%= f.radio_button :species_id, species.id, class: "sr-only" %>
             <span class="species-choice-card">
-              <span class="photo-box species-choice-photo"><%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %></span>
+              <span class="photo-box species-choice-photo"><%= image_or_penguin(species.image) %></span>
               <%= species.name.delete_suffix("ペンギン") %><br>ペンギン
             </span>
           </label>

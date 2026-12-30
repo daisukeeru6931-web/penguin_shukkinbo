@@ -1,0 +1,23 @@
+<% content_for :title, "ペンギンの種類の編集" %>
+
+<div class="form-narrow">
+  <%= render "public/shared/errors", record: @species %>
+
+  <%= form_with model: @species, url: admin_species_path(@species) do |f| %>
+    <div class="photo-box post-form-photo mb-3"><%= image_or_penguin(@species.image) %></div>
+    <div class="form-group">
+      <%= f.label :image, "写真を変更（任意・JPEGかPNG・5MBまで）" %>
+      <%= f.file_field :image, class: "form-control-file", accept: "image/jpeg,image/png" %>
+      <%= field_error(@species, :image) %>
+    </div>
+    <div class="form-group">
+      <%= f.label :name, "種類の名前（必須・30文字まで）" %>
+      <%= f.text_field :name, class: "form-control" %>
+      <%= field_error(@species, :name) %>
+    </div>
+    <div class="row mt-4">
+      <div class="col-4"><%= link_to "一覧へ戻る", admin_species_index_path, class: "btn btn-light border-dark btn-block btn-lg px-0" %></div>
+      <div class="col-8"><%= f.submit "更新する", class: "btn btn-dark btn-block btn-lg" %></div>
+    </div>
+  <% end %>
+</div>

@@ -23,7 +23,7 @@
       <%= link_to "← 一覧に戻る", maps_path, class: "map-back" %>
 
       <div class="photo-box map-detail-photo">
-        <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
+        <%= image_or_penguin(@aquarium.image) %>
       </div>
       <h2 class="map-detail-name"><%= @aquarium.name %></h2>
       <p><%= @aquarium.address %></p>
@@ -32,7 +32,7 @@
       <% @species.each do |species| %>
         <%= link_to maps_path(species_id: species.id), class: "map-species-row" do %>
           <span class="photo-box map-species-icon">
-            <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
+            <%= image_or_penguin(species.image) %>
           </span>
           <%= species.name %>
         <% end %>

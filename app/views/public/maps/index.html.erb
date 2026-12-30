@@ -53,7 +53,7 @@
     <div class="map-results">
       <% if @selected_species %>
         <div class="photo-box map-species-photo">
-          <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
+          <%= image_or_penguin(@selected_species.image) %>
         </div>
         <h2 class="section-title">会える水族館 <%= @aquariums.size %>館</h2>
       <% else %>
@@ -68,7 +68,7 @@
         <% names = aquarium.species.sort_by(&:id).map { |species| species.name.delete_suffix("ペンギン") } %>
         <%= link_to map_path(aquarium), class: "map-card" do %>
           <span class="photo-box map-card-photo">
-            <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
+            <%= image_or_penguin(aquarium.image) %>
           </span>
           <span class="map-card-text">
             <strong><%= aquarium.name %></strong>
@@ -97,7 +97,7 @@
       <div class="col-6 col-md-4 mb-3">
         <%= link_to maps_path(species_id: species.id, prefecture: @selected_prefecture), class: "species-card" do %>
           <span class="photo-box species-photo">
-            <%= image_tag "penguin.svg", alt: "", class: "photo-penguin" %>
+            <%= image_or_penguin(species.image) %>
           </span>
           <span class="species-text"><%= species.name %></span>
         <% end %>

@@ -104,3 +104,9 @@
 .header-button:hover {
   text-decoration: underline;
 }
+
+
+/* Edgeの目の印は消す（「表示」のボタンを使うため） */
+.password-box input::-ms-reveal {
+  display: none;
+}

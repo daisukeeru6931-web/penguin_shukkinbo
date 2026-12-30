@@ -61,3 +61,21 @@
   margin: 0 auto;
   overflow: hidden;
 }
+
+/* 種類の登録の欄 */
+.species-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.species-form-name {
+  flex: 1;
+  min-width: 240px;
+}
+
+.species-form label {
+  font-weight: bold;
+}

@@ -21,6 +21,7 @@ Rails.application.routes.draw do
     resources :comments, only: [:index, :destroy]
     resources :groups, only: [:index, :destroy]
     resources :posts, only: [:index, :destroy]
+    resources :species, only: [:index, :create, :edit, :update, :destroy]
   end
 
   # 会員側

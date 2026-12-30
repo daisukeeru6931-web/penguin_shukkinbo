@@ -27,8 +27,10 @@ ja:
         profile_image: 画像
       species:
         name: 種類の名前
+        image: 写真
       aquarium:
         name: 水族館の名前
+        image: 写真
         prefecture: 都道府県
         address: 住所
         latitude: 緯度

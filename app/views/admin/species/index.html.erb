@@ -1,0 +1,36 @@
+<% content_for :title, "ペンギンの種類の一覧と登録" %>
+
+<%= render "public/shared/errors", record: @species %>
+
+<%= form_with model: @species, url: admin_species_index_path, class: "species-form" do |f| %>
+  <div class="species-form-name">
+    <%= f.label :name, "種類の名前（必須・30文字まで）" %>
+    <%= f.text_field :name, class: "form-control", placeholder: "例：コウテイペンギン" %>
+  </div>
+  <div>
+    <%= f.label :image, "写真（任意・JPEGかPNG・5MBまで）" %>
+    <%= f.file_field :image, class: "form-control-file", accept: "image/jpeg,image/png" %>
+  </div>
+  <%= f.submit "登録する", class: "btn btn-dark px-4" %>
+<% end %>
+
+<div class="table-responsive">
+  <table class="admin-table">
+    <tr><th>ID</th><th>写真</th><th>種類の名前</th><th></th></tr>
+    <% @species_list.each do |species| %>
+      <tr>
+        <td><%= species.id %></td>
+        <td><div class="photo-box admin-photo"><%= species.image.attached? ? image_or_penguin(species.image) : "なし" %></div></td>
+        <td class="admin-text"><%= species.name %></td>
+        <td>
+          <div class="d-flex justify-content-center">
+            <%= link_to "編集", edit_admin_species_path(species), class: "btn btn-sm btn-light border-dark px-3 mr-2" %>
+            <%= button_to "削除", admin_species_path(species), method: :delete, class: "btn btn-sm btn-outline-danger px-3",
+                  form: { data: { turbo_confirm: "この種類を削除しますか？" } } %>
+          </div>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+</div>
+<%= paginate @species_list, params: { action: "index" } %>
