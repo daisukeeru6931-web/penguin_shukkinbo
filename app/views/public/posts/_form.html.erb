@@ -2,6 +2,8 @@
   # 水族館と、そこにいる種類の番号（例：13番なら 1、3、5、10）
   aquariums = Aquarium.includes(:species).order(:id)
   species_map = aquariums.to_h { |aquarium| [aquarium.id, aquarium.species.map(&:id)] }
+  # 編集のときは、記録に入っている種類が水族館から外れていても、選べるように足す
+  species_map[post.aquarium_id_was] |= [post.species_id_was] if post.persisted?
 %>
 <div class="form-narrow">
   <%= render "public/shared/errors", record: post %>

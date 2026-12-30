@@ -12,7 +12,7 @@ class Public::SearchesController < ApplicationController
     else
       @posts = Post.search_for(@word).for_cards.page(params[:page]).per(6)
       # キーワードが当てはまる種類と、その種類に会える水族館
-      @species = Species.where("name LIKE ?", "%#{@word}%").includes(:aquariums).order(:id)
+      @species = Species.where("name LIKE ? ESCAPE '!'", Species.like_word(@word)).includes(:aquariums).order(:id)
     end
   end
 end

@@ -137,3 +137,26 @@ main {
     padding: 16px;
   }
 }
+
+/* 長い英字の名前でも、横にはみ出さないように折り返す */
+body {
+  overflow-wrap: anywhere;
+}
+
+/* ボタンと表の見出しは、途中で折り返さない */
+.btn,
+.post-table th,
+.admin-table th {
+  white-space: nowrap;
+}
+
+/* 管理者の表は、番号と日付を途中で折り返さない */
+.admin-table {
+  overflow-wrap: normal;
+}
+
+@media (max-width: 575px) {
+  .btn-lg {
+    font-size: 16px;
+  }
+}

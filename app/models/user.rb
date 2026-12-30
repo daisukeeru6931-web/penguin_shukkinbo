@@ -27,7 +27,7 @@ class User < ApplicationRecord
 
   # 名前にキーワードが入っている会員（退会した会員とゲストは出さない）
   def self.search_for(word)
-    where(is_active: true).where.not(email: GUEST_EMAIL).where("name LIKE ?", "%#{word}%")
+    where(is_active: true).where.not(email: GUEST_EMAIL).where("name LIKE ? ESCAPE '!'", like_word(word))
   end
 
   # ゲストかどうか

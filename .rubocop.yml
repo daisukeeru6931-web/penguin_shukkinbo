@@ -6,3 +6,7 @@ inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 # # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
 # Layout/SpaceInsideArrayLiteralBrackets:
 #   Enabled: false
+
+# 配列は、教科書と同じ [:index, :show] の形で書く
+Layout/SpaceInsideArrayLiteralBrackets:
+  Enabled: false

@@ -7,7 +7,7 @@ class Public::GroupsController < ApplicationController
   def index
     @name = params[:name].to_s.strip
     @groups = Group.includes(:group_users).with_attached_image.order(id: :desc)
-    @groups = @groups.where("name LIKE ?", "%#{@name}%") if @name.present?
+    @groups = @groups.where("name LIKE ? ESCAPE '!'", Group.like_word(@name)) if @name.present?
     @groups = @groups.page(params[:page]).per(10)
   end
 

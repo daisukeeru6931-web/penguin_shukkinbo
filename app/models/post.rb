@@ -25,7 +25,7 @@ class Post < ApplicationRecord
   # 種類の名前、水族館の名前、ひとことのどれかに、キーワードが入っている記録
   def self.search_for(word)
     joins(:species, :aquarium)
-      .where("species.name LIKE :word OR aquariums.name LIKE :word OR posts.body LIKE :word", word: "%#{word}%")
+      .where("species.name LIKE :word ESCAPE '!' OR aquariums.name LIKE :word ESCAPE '!' OR posts.body LIKE :word ESCAPE '!'", word: like_word(word))
   end
 
   # この会員が、いいねをしているか
